@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1020" width="1600" height="1020">
+  <defs>
+    <style>
+      .bg       { fill: #F8FAFC; }
+      .frame    { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; }
+      .zone     { fill-opacity: 0.45; stroke-width: 1.3; stroke-dasharray: 6 4; rx: 10; }
+      .zone-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.65px; }
+      .title    { font-family: 'Segoe UI', Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; fill: #475569; }
+      .b-title  { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .b-badge  { font-family: 'Consolas', monospace; font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+      .b-sub    { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #1E293B; }
+      .b-txt    { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; }
+      .p-ref    { font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; fill: #78350F; }
+      .p-val    { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #92400E; }
+      .p-sub    { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #64748B; }
+      .rail-pill{ font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+      .lbl-pwr  { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #B91C1C; }
+      .lbl-v18  { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #0F766E; }
+      .lbl-v33  { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #7E22CE; }
+      .lbl-sig  { font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; fill: #1D4ED8; }
+      .lbl-bus  { font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; fill: #6D28D9; }
+      .lbl-note { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+      .w-pwr    { fill: none; stroke: #DC2626; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .w-v18    { fill: none; stroke: #0D9488; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .w-v33    { fill: none; stroke: #9333EA; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .w-sig    { fill: none; stroke: #2563EB; stroke-width: 2.0; stroke-linecap: round; stroke-linejoin: round; }
+      .w-bus    { fill: none; stroke: #7C3AED; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+      .w-tap    { fill: none; stroke: #B45309; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .foot     { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    </style>
+    <marker id="arr-pwr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-pwr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-v18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-v18-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-v33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9333EA"/>
+    </marker>
+    <marker id="arr-v33-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#9333EA"/>
+    </marker>
+    <marker id="arr-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-sig-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-bus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-bus-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1600" height="1020"/>
+  <rect class="frame" x="12" y="12" width="1576" height="996" rx="10"/>
+  <text class="title" x="30" y="44">Pocket Recorder (v1.3.0) — Complete System Block Diagram</text>
+  <text class="subtitle" x="30" y="64">All 46 Populated Parts Mapped: 11 Active / I/O Blocks + 35 Passives Nearest Their Parent Blocks  |  3 Rails (VSYS, +1V8, +3V3_SW)</text>
+  <rect x="1110" y="30" width="49" height="22" rx="11" fill="#DC2626"/>
+  <text class="rail-pill" x="1134" y="44.5" text-anchor="middle">POWER</text>
+  <rect x="1188" y="30" width="69" height="22" rx="11" fill="#1D4ED8"/>
+  <text class="rail-pill" x="1222" y="44.5" text-anchor="middle">MCU CORE</text>
+  <rect x="1282" y="30" width="89" height="22" rx="11" fill="#0F766E"/>
+  <text class="rail-pill" x="1326" y="44.5" text-anchor="middle">AUDIO / RTC</text>
+  <rect x="1386" y="30" width="62" height="22" rx="11" fill="#7E22CE"/>
+  <text class="rail-pill" x="1417" y="44.5" text-anchor="middle">STORAGE</text>
+  <rect x="1474" y="30" width="95" height="22" rx="11" fill="#B45309"/>
+  <text class="rail-pill" x="1522" y="44.5" text-anchor="middle">PASSIVE (35)</text>
+  <line x1="28" y1="76" x2="1572" y2="76" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect class="zone" x="280" y="88" width="1290" height="228" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text class="zone-lbl" x="296" y="105" fill="#B91C1C">POWER ARCHITECTURE  (ZERO CHARGER SWITCHING NOISE • 60 nA ALWAYS-ON • 0 µA SLEEP ON +3V3_SW)</text>
+  <rect class="zone" x="24" y="88" width="242" height="726" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text class="zone-lbl" x="38" y="105" fill="#92400E">EXTERNAL PADS, USB &amp; CLOCK</text>
+  <rect class="zone" x="1064" y="348" width="506" height="202" fill="#FAF5FF" stroke="#D8B4FE"/>
+  <text class="zone-lbl" x="1080" y="365" fill="#6B21A8">SWITCHED 3.3 V STORAGE SUBSYSTEM</text>
+  <rect class="zone" x="1064" y="564" width="506" height="370" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text class="zone-lbl" x="1080" y="581" fill="#115E59">TIMEKEEPING, AUDIO CAPTURE &amp; STATUS UI</text>
+  <polyline class="w-pwr" points="250,158 370,158" marker-end="url(#arr-pwr)"/>
+  <text class="lbl-pwr" x="268" y="150" text-anchor="start">VBUS_5V</text>
+  <circle cx="334" cy="158" r="3.6" fill="#DC2626"/>
+  <polyline class="w-tap" points="334,158 334,178"/>
+  <circle cx="294" cy="158" r="3.6" fill="#DC2626"/>
+  <polyline class="w-pwr" points="294,158 294,384 308,384"/>
+  <polyline class="w-pwr" points="250,266 370,266" marker-start="url(#arr-pwr-rev)" marker-end="url(#arr-pwr)"/>
+  <text class="lbl-pwr" x="262" y="258" text-anchor="start">VBAT</text>
+  <circle cx="334" cy="266" r="3.6" fill="#DC2626"/>
+  <polyline class="w-tap" points="334,266 334,238"/>
+  <circle cx="282" cy="266" r="3.6" fill="#DC2626"/>
+  <polyline class="w-pwr" points="282,266 282,466 308,466"/>
+  <polyline class="w-tap" points="406,264 406,278"/>
+  <polyline class="w-tap" points="480,264 480,278"/>
+  <polyline class="w-tap" points="554,264 554,278"/>
+  <polyline class="w-pwr" points="590,174 735,174" marker-end="url(#arr-pwr)"/>
+  <text class="lbl-pwr" x="652" y="165" text-anchor="middle">VSYS (3.0-4.2V)</text>
+  <circle cx="672" cy="174" r="3.6" fill="#DC2626"/>
+  <polyline class="w-tap" points="672,174 672,206"/>
+  <circle cx="714" cy="174" r="3.6" fill="#DC2626"/>
+  <polyline class="w-pwr" points="714,174 714,122 1186,122 1186,174 1250,174" marker-end="url(#arr-pwr)"/>
+  <text class="lbl-pwr" x="1060" y="116" text-anchor="middle">VSYS -&gt; U5 IN &amp; D2 Anode</text>
+  <circle cx="1210" cy="174" r="3.6" fill="#DC2626"/>
+  <polyline class="w-tap" points="1210,174 1210,206"/>
+  <polyline class="w-v18" points="930,186 958,186"/>
+  <polyline class="w-v18" points="1040,186 1114,186"/>
+  <text class="lbl-v18" x="944" y="160" text-anchor="start">BUCK_SW</text>
+  <text class="lbl-v18" x="1082" y="178" text-anchor="middle">+1V8</text>
+  <circle cx="1114" cy="186" r="3.6" fill="#0D9488"/>
+  <polyline class="w-tap" points="1114,186 1114,210"/>
+  <circle cx="1054" cy="186" r="3.6" fill="#0D9488"/>
+  <polyline class="w-v18" points="1054,186 1054,300 805,300 805,404" marker-end="url(#arr-v18)"/>
+  <text class="lbl-v18" x="797" y="355" text-anchor="end">+1V8 Always-On Core/IO</text>
+  <polyline class="w-v33" points="1475,186 1534,186 1534,384 1440,384 1440,404" marker-end="url(#arr-v33)"/>
+  <circle cx="1534" cy="290" r="3.6" fill="#9333EA"/>
+  <polyline class="w-tap" points="1534,290 1508,290"/>
+  <circle cx="1440" cy="384" r="3.6" fill="#9333EA"/>
+  <polyline class="w-v33" points="1440,384 1215,384 1215,404" marker-end="url(#arr-v33)"/>
+  <text class="lbl-v33" x="1332" y="378" text-anchor="middle">+3V3_SW (Switched 3.3V)</text>
+  <polyline class="w-sig" points="905,404 905,332 1285,332 1285,264" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="1075" y="326" text-anchor="middle">SD_PWR_EN (PB5)</text>
+  <circle cx="1285" cy="294" r="3.6" fill="#2563EB"/>
+  <polyline class="w-tap" points="1285,294 1314,294"/>
+  <polyline class="w-sig" points="590,234 612,234 612,404" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="620" y="374" text-anchor="start">CHG_STAT1/2 (PA3,PA4)</text>
+  <polyline class="w-sig" points="436,390 570,390 570,404" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="444" y="383" text-anchor="start">VBUS_DET (PA0)</text>
+  <polyline class="w-sig" points="436,466 542,466" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="442" y="459" text-anchor="start">VBAT_ADC (PA1)</text>
+  <polyline class="w-sig" points="542,496 436,496" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="442" y="489" text-anchor="start">VBAT_EN (PA2)</text>
+  <polyline class="w-bus" points="76,224 76,232 38,232 38,548 54,548" marker-start="url(#arr-bus-rev)" marker-end="url(#arr-bus)"/>
+  <text class="lbl-bus" x="46" y="375" text-anchor="start">USB D+/D-</text>
+  <text class="lbl-note" x="46" y="390" text-anchor="start">(90Ω diff)</text>
+  <polyline class="w-pwr" points="204,486 204,502"/>
+  <polyline class="w-bus" points="250,550 542,550" marker-start="url(#arr-bus-rev)" marker-end="url(#arr-bus)"/>
+  <text class="lbl-bus" x="268" y="542" text-anchor="start">USB_DP / DM_MCU (PA11/PA12, 90Ω 19.6mm)</text>
+  <polyline class="w-sig" points="250,636 542,636" marker-start="url(#arr-sig-rev)" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="268" y="629" text-anchor="start">SWDIO / SWCLK (PA13/PA14)</text>
+  <polyline class="w-sig" points="250,664 542,664" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="268" y="657" text-anchor="start">NRST (Pin 7)</text>
+  <circle cx="428" cy="664" r="3.6" fill="#2563EB"/>
+  <polyline class="w-tap" points="428,664 428,682"/>
+  <polyline class="w-sig" points="250,760 542,760" marker-start="url(#arr-sig-rev)" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="268" y="752" text-anchor="start">HSE_IN / HSE_OUT (PH0/PH1)</text>
+  <circle cx="358" cy="760" r="3.6" fill="#2563EB"/>
+  <polyline class="w-tap" points="358,760 358,782"/>
+  <circle cx="444" cy="760" r="3.6" fill="#2563EB"/>
+  <polyline class="w-tap" points="444,760 444,782"/>
+  <polyline class="w-bus" points="978,456 1084,456" marker-start="url(#arr-bus-rev)" marker-end="url(#arr-bus)"/>
+  <text class="lbl-bus" x="1031" y="444" text-anchor="middle">SDMMC1 1.8V</text>
+  <text class="lbl-note" x="1031" y="474" text-anchor="middle">CLK/CMD/D0-D3</text>
+  <polyline class="w-bus" points="1282,456 1345,456" marker-start="url(#arr-bus-rev)" marker-end="url(#arr-bus)"/>
+  <text class="lbl-v33" x="1313" y="444" text-anchor="middle">3.3V</text>
+  <text class="lbl-note" x="1313" y="473" text-anchor="middle">6-wire</text>
+  <polyline class="w-sig" points="978,622 1126,622" marker-start="url(#arr-sig-rev)" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="1052" y="615" text-anchor="middle">I2C1 SCL/SDA</text>
+  <polyline class="w-sig" points="1126,648 978,648" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="1052" y="641" text-anchor="middle">RTC_INT (PC13)</text>
+  <polyline class="w-v18" points="1126,674 978,674" marker-end="url(#arr-v18)"/>
+  <text class="lbl-v18" x="1052" y="667" text-anchor="middle">32.768 kHz (PC14)</text>
+  <polyline class="w-sig" points="978,742 1126,742" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="1052" y="735" text-anchor="middle">PDM_CLK (PB3)</text>
+  <polyline class="w-v18" points="1126,768 978,768" marker-end="url(#arr-v18)"/>
+  <text class="lbl-v18" x="1052" y="761" text-anchor="middle">PDM_DATA (PB4)</text>
+  <polyline class="w-sig" points="978,792 1026,792 1026,844 1084,844" marker-end="url(#arr-sig)"/>
+  <polyline class="w-sig" points="978,804 1014,804 1014,870 1084,870" marker-end="url(#arr-sig)"/>
+  <polyline class="w-sig" points="978,816 1002,816 1002,896 1084,896" marker-end="url(#arr-sig)"/>
+  <text class="lbl-sig" x="1055" y="838" text-anchor="middle">PB1</text>
+  <text class="lbl-sig" x="1055" y="864" text-anchor="middle">PB2</text>
+  <text class="lbl-sig" x="1055" y="890" text-anchor="middle">PB0</text>
+  <polyline class="w-sig" points="1194,844 1242,844" marker-end="url(#arr-sig)"/>
+  <polyline class="w-sig" points="1194,870 1242,870" marker-end="url(#arr-sig)"/>
+  <polyline class="w-sig" points="1194,896 1242,896" marker-end="url(#arr-sig)"/>
+  <polyline class="w-tap" points="648,824 648,844"/>
+  <polyline class="w-tap" points="868,824 868,844"/>
+  <polyline class="w-pwr" points="1502,806 1502,822"/>
+  <rect x="54" y="118" width="196" height="106" rx="7" fill="#FFFDF5" stroke="#D97706" stroke-width="2"/>
+  <path d="M 61,118 H 243 Q 250,118 250,125 V 149 H 54 V 125 Q 54,118 61,118 Z" fill="#B45309"/>
+  <text class="b-title" x="65" y="138.5">USB / Power Pogo Pads</text>
+  <rect x="210.8" y="124.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="226.4" y="137.0" text-anchor="middle">I/O</text>
+  <text class="b-sub" x="65" y="165">4× 3×3 mm ENIG (F.Cu)</text>
+  <text class="b-txt" x="65" y="182">TP_5V (VBUS), TP_GND</text>
+  <text class="b-txt" x="65" y="197.5">TP_DP, TP_DM (90Ω)</text>
+  <text class="b-txt" x="65" y="213.0">Mates w/ Magnetic USB-C</text>
+  <rect x="54" y="240" width="196" height="92" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <path d="M 61,240 H 243 Q 250,240 250,247 V 271 H 54 V 247 Q 54,240 61,240 Z" fill="#B91C1C"/>
+  <text class="b-title" x="65" y="260.5">J_BAT: LiPo Battery</text>
+  <rect x="210.8" y="246.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="226.4" y="259.0" text-anchor="middle">BAT</text>
+  <text class="b-sub" x="65" y="287">2× Solder Pads (B.Cu)</text>
+  <text class="b-txt" x="65" y="304">3.7 V Single-Cell LiPo</text>
+  <text class="b-txt" x="65" y="319.5">Bottom-edge entry (VBAT)</text>
+  <rect x="173.9" y="470.0" width="60.2" height="20" rx="10" fill="#DC2626"/>
+  <text class="rail-pill" x="204.0" y="483.8" text-anchor="middle">VBUS_5V</text>
+  <rect x="54" y="502" width="196" height="94" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M 61,502 H 243 Q 250,502 250,509 V 533 H 54 V 509 Q 54,502 61,502 Z" fill="#6D28D9"/>
+  <text class="b-title" x="65" y="522.5">D1: USBLC6-2SC6Y</text>
+  <rect x="210.8" y="508.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="226.4" y="521.0" text-anchor="middle">ESD</text>
+  <text class="b-sub" x="65" y="549">SOT-23-6 • USB-HS ESD</text>
+  <text class="b-txt" x="65" y="566">Low-cap flow-through clamp</text>
+  <text class="b-txt" x="65" y="581.5">VBUS_5V rail surge guard</text>
+  <rect x="54" y="610" width="196" height="90" rx="7" fill="#FFFDF5" stroke="#D97706" stroke-width="2"/>
+  <path d="M 61,610 H 243 Q 250,610 250,617 V 641 H 54 V 617 Q 54,610 61,610 Z" fill="#B45309"/>
+  <text class="b-title" x="65" y="630.5">SWD / Reset Pogo Pads</text>
+  <rect x="210.8" y="616.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="226.4" y="629.0" text-anchor="middle">DBG</text>
+  <text class="b-sub" x="65" y="657">3× 3×3 mm ENIG (F.Cu)</text>
+  <text class="b-txt" x="65" y="674">TP_SWDIO, TP_SWCLK</text>
+  <text class="b-txt" x="65" y="689.5">TP_NRST (C17 100nF)</text>
+  <rect x="54" y="714" width="196" height="90" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 61,714 H 243 Q 250,714 250,721 V 745 H 54 V 721 Q 54,714 61,714 Z" fill="#1D4ED8"/>
+  <text class="b-title" x="65" y="734.5">Y1: 16 MHz Crystal</text>
+  <rect x="210.8" y="720.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="226.4" y="733.0" text-anchor="middle">CLK</text>
+  <text class="b-sub" x="65" y="761">CX3225SB (±10 ppm)</text>
+  <text class="b-txt" x="65" y="778">HSE Clock for USB-HS PHY</text>
+  <text class="b-txt" x="65" y="793.5">Off in Stop 2 (0 µA)</text>
+  <rect x="370" y="134" width="220" height="130" rx="7" fill="#FFF5F5" stroke="#DC2626" stroke-width="2"/>
+  <path d="M 377,134 H 583 Q 590,134 590,141 V 165 H 370 V 141 Q 370,134 377,134 Z" fill="#B91C1C"/>
+  <text class="b-title" x="381" y="154.5">U3: BQ25185DLHR</text>
+  <rect x="550.8" y="140.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="566.4" y="153.0" text-anchor="middle">PWR</text>
+  <text class="b-sub" x="381" y="181">WSON-10 • Linear Charger</text>
+  <text class="b-txt" x="381" y="198">Power-path (VBUS/BAT → VSYS)</text>
+  <text class="b-txt" x="381" y="213.5">250 mA ICHG / 500 mA ILIM</text>
+  <text class="b-txt" x="381" y="229.0">4.20 V reg • Zero SW noise</text>
+  <text class="b-txt" x="381" y="244.5">Open-drain STAT1 / STAT2</text>
+  <rect x="735" y="134" width="195" height="118" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <path d="M 742,134 H 923 Q 930,134 930,141 V 165 H 735 V 141 Q 735,134 742,134 Z" fill="#0F766E"/>
+  <text class="b-title" x="746" y="154.5">U4: TPS62840DLCR</text>
+  <rect x="884.4" y="140.5" width="37.6" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="903.2" y="153.0" text-anchor="middle">1.8V</text>
+  <text class="b-sub" x="746" y="181">VSON-8 • 1.8 V Buck</text>
+  <text class="b-txt" x="746" y="198">Always-On Core Supply</text>
+  <text class="b-txt" x="746" y="213.5">60 nA Ultra-Low Iq</text>
+  <text class="b-txt" x="746" y="229.0">VSYS → +1V8 via L1</text>
+  <rect x="1250" y="134" width="225" height="130" rx="7" fill="#FAF5FF" stroke="#9333EA" stroke-width="2"/>
+  <path d="M 1257,134 H 1468 Q 1475,134 1475,141 V 165 H 1250 V 141 Q 1250,134 1257,134 Z" fill="#7E22CE"/>
+  <text class="b-title" x="1261" y="154.5">U5: AP2112K-3.3TRG1</text>
+  <rect x="1429.4" y="140.5" width="37.6" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1448.2" y="153.0" text-anchor="middle">3.3V</text>
+  <text class="b-sub" x="1261" y="181">SOT-23-5 • Switched 3.3V</text>
+  <text class="b-txt" x="1261" y="198">600 mA max • V_IH ≤ 1.5 V</text>
+  <text class="b-txt" x="1261" y="213.5">Unified SD + VDDUSB rail</text>
+  <text class="b-txt" x="1261" y="229.0">Auto-discharge • 0.01 µA off</text>
+  <text class="b-txt" x="1261" y="244.5">Controlled by PB5 (EN)</text>
+  <rect x="542" y="404" width="436" height="420" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <path d="M 549,404 H 971 Q 978,404 978,411 V 435 H 542 V 411 Q 542,404 549,404 Z" fill="#1E40AF"/>
+  <text class="b-title" x="553" y="424.5">U1: STM32U595RJT6Q (LQFP64)</text>
+  <rect x="938.8" y="410.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="954.4" y="423.0" text-anchor="middle">MCU</text>
+  <text class="b-sub" x="553" y="451">Arm Cortex-M33 • 4 MB Flash • Internal SMPS</text>
+  <text class="b-txt" x="553" y="468">• Core Supply: +1V8 always-on + internal VDD11 SMPS (L2, C5–C7)</text>
+  <text class="b-txt" x="553" y="483.5">• USB 2.0 OTG_HS PHY: PA11/PA12 (90Ω) + VDDUSB (+3V3_SW, C24)</text>
+  <text class="b-txt" x="553" y="499.0">• Storage: 4-bit SDMMC1 (PC8–PC12, PD2) @ 1.8 V → U7</text>
+  <text class="b-txt" x="553" y="514.5">• Audio Capture: ADF1 PDM (PB3 CLK, PB4 DATA) ← MK1</text>
+  <text class="b-txt" x="553" y="530.0">• Timekeeping: I2C1 (PB6/PB7, internal ~40 kΩ PU), WKUP2 (PC13)</text>
+  <text class="b-txt" x="553" y="545.5">   + LSE External Clock Bypass on PC14 (32.768 kHz ±2.5 ppm)</text>
+  <text class="b-txt" x="553" y="561.0">• Power Mgmt: PA0 VBUS_DET, PA1 VBAT_ADC, PA2 VBAT_EN (OD),</text>
+  <text class="b-txt" x="553" y="576.5">   PA3/PA4 CHG_STAT1/2, PB5 SD_PWR_EN</text>
+  <text class="b-txt" x="553" y="592.0">• Status LED: PB0/PB1/PB2 (5 V-tolerant FT open-drain) → D2</text>
+  <text class="b-txt" x="553" y="607.5">• Programming: SWD (PA13/PA14) + NRST (pin 7); BOOT0 → GND</text>
+  <rect x="787.0" y="778.0" width="179.0" height="20" rx="10" fill="#9333EA"/>
+  <text class="rail-pill" x="876.5" y="791.8" text-anchor="middle">+3V3_SW → VDDUSB (Pin 48)</text>
+  <rect x="1084" y="404" width="198" height="102" rx="7" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M 1091,404 H 1275 Q 1282,404 1282,411 V 435 H 1084 V 411 Q 1084,404 1091,404 Z" fill="#6D28D9"/>
+  <text class="b-title" x="1095" y="424.5">U7: TXS02612RTWR</text>
+  <rect x="1242.8" y="410.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1258.4" y="423.0" text-anchor="middle">LVL</text>
+  <text class="b-sub" x="1095" y="451">WQFN-24 • SD Translator</text>
+  <text class="b-txt" x="1095" y="468">4-Bit SDMMC 1.8V ↔ 3.3V</text>
+  <text class="b-txt" x="1095" y="483.5">Ioff partial power-down</text>
+  <text class="b-txt" x="1095" y="499.0">Zero back-power when off</text>
+  <rect x="1090.0" y="376.0" width="40.4" height="20" rx="10" fill="#0D9488"/>
+  <text class="rail-pill" x="1110.2" y="389.8" text-anchor="middle">+1V8</text>
+  <rect x="1345" y="404" width="210" height="102" rx="7" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M 1352,404 H 1548 Q 1555,404 1555,411 V 435 H 1345 V 411 Q 1345,404 1352,404 Z" fill="#6D28D9"/>
+  <text class="b-title" x="1356" y="424.5">J1: Molex 47219-2001</text>
+  <rect x="1522.2" y="410.5" width="24.8" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1534.6" y="423.0" text-anchor="middle">SD</text>
+  <text class="b-sub" x="1356" y="451">Hinged Clamshell microSD</text>
+  <text class="b-txt" x="1356" y="468">Flip-open lid (1.90 mm H)</text>
+  <text class="b-txt" x="1356" y="483.5">4-Bit High-Speed SDMMC</text>
+  <text class="b-txt" x="1356" y="499.0">Powered by +3V3_SW</text>
+  <rect x="1126" y="592" width="326" height="102" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <path d="M 1133,592 H 1445 Q 1452,592 1452,599 V 623 H 1126 V 599 Q 1126,592 1133,592 Z" fill="#0F766E"/>
+  <text class="b-title" x="1137" y="612.5">U2: RV-3032-C7 (RTC)</text>
+  <rect x="1412.8" y="598.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1428.4" y="611.0" text-anchor="middle">RTC</text>
+  <text class="b-sub" x="1137" y="639">SON-8 • ±2.5 ppm • Zero Ext. Resistors</text>
+  <text class="b-txt" x="1137" y="656">Always-On +1V8 • 32.768 kHz CLKOUT</text>
+  <text class="b-txt" x="1137" y="671.5">VBACKUP, EVI, VSS tied direct to GND</text>
+  <text class="b-txt" x="1137" y="687.0">I2C1 &amp; ~INT use MCU internal pull-ups</text>
+  <rect x="1468.0" y="606.0" width="40.4" height="20" rx="10" fill="#0D9488"/>
+  <text class="rail-pill" x="1488.2" y="619.8" text-anchor="middle">+1V8</text>
+  <rect x="1126" y="710" width="326" height="86" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <path d="M 1133,710 H 1445 Q 1452,710 1452,717 V 741 H 1126 V 717 Q 1126,710 1133,710 Z" fill="#0F766E"/>
+  <text class="b-title" x="1137" y="730.5">MK1: MMICT5837-00-012</text>
+  <rect x="1412.8" y="716.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1428.4" y="729.0" text-anchor="middle">MIC</text>
+  <text class="b-sub" x="1137" y="757">LGA-6 Bottom-Port PDM MEMS Mic</text>
+  <text class="b-txt" x="1137" y="774">Ø0.60 mm acoustic port (Ø6 mm keepout)</text>
+  <text class="b-txt" x="1137" y="789.5">≥ 31.5 mm from U3/U4/L1/L2 switchers</text>
+  <rect x="1468.0" y="724.0" width="40.4" height="20" rx="10" fill="#0D9488"/>
+  <text class="rail-pill" x="1488.2" y="737.8" text-anchor="middle">+1V8</text>
+  <rect x="1481.8" y="794.0" width="40.4" height="20" rx="10" fill="#DC2626"/>
+  <text class="rail-pill" x="1502.0" y="807.8" text-anchor="middle">VSYS</text>
+  <rect x="1242" y="822" width="312" height="102" rx="7" fill="#FFFDF5" stroke="#D97706" stroke-width="2"/>
+  <path d="M 1249,822 H 1547 Q 1554,822 1554,829 V 853 H 1242 V 829 Q 1242,822 1249,822 Z" fill="#B45309"/>
+  <text class="b-title" x="1253" y="842.5">D2: XZMDKCBDDG45S-9</text>
+  <rect x="1514.8" y="828.5" width="31.2" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
+  <text class="b-badge" x="1530.4" y="841.0" text-anchor="middle">LED</text>
+  <text class="b-sub" x="1253" y="869">PLCC-4 Reverse-Mount RGB LED</text>
+  <text class="b-txt" x="1253" y="886">Common Anode → VSYS (no level shift)</text>
+  <text class="b-txt" x="1253" y="901.5">Shines through Ø0.60 mm front hole</text>
+  <text class="b-txt" x="1253" y="917.0">Driven by MCU 5V-tolerant OD pins</text>
+  <rect x="298" y="178" width="70" height="30" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="333.0" y="191.5" text-anchor="middle">C8 <tspan class="p-val">1 µF</tspan></text>
+  <text class="p-sub" x="333.0" y="204.0" text-anchor="middle">VBUS IN</text>
+  <rect x="298" y="212" width="70" height="26" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="333.0" y="228.8" text-anchor="middle">C9 <tspan class="p-val">1 µF</tspan></text>
+  <rect x="634" y="206" width="76" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="672.0" y="219.5" text-anchor="middle">C1 <tspan class="p-val">10 µF</tspan></text>
+  <text class="p-sub" x="672.0" y="232.0" text-anchor="middle">VSYS bulk</text>
+  <rect x="370" y="278" width="72" height="34" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="406.0" y="291.5" text-anchor="middle">R4 <tspan class="p-val">1.2 kΩ</tspan></text>
+  <text class="p-sub" x="406.0" y="304.0" text-anchor="middle">ISET 250mA</text>
+  <rect x="444" y="278" width="72" height="34" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="480.0" y="291.5" text-anchor="middle">R5 <tspan class="p-val">18 kΩ</tspan></text>
+  <text class="p-sub" x="480.0" y="304.0" text-anchor="middle">ILIM 500mA</text>
+  <rect x="518" y="278" width="72" height="34" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="554.0" y="291.5" text-anchor="middle">R6 <tspan class="p-val">10 kΩ</tspan></text>
+  <text class="p-sub" x="554.0" y="304.0" text-anchor="middle">TS (25°C)</text>
+  <rect x="958" y="168" width="82" height="36" rx="4" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.4"/>
+  <text class="p-ref" x="999.0" y="181.5" text-anchor="middle">L1 <tspan class="p-val">2.2 µH</tspan></text>
+  <text class="p-sub" x="999.0" y="194.0" text-anchor="middle">Shielded</text>
+  <rect x="1074" y="210" width="80" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1114.0" y="223.5" text-anchor="middle">C2 <tspan class="p-val">10 µF</tspan></text>
+  <text class="p-sub" x="1114.0" y="236.0" text-anchor="middle">+1V8 bulk</text>
+  <rect x="1172" y="206" width="74" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1209.0" y="219.5" text-anchor="middle">C12 <tspan class="p-val">1 µF</tspan></text>
+  <text class="p-sub" x="1209.0" y="232.0" text-anchor="middle">U5 IN</text>
+  <rect x="1314" y="276" width="92" height="34" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1360.0" y="289.5" text-anchor="middle">R15 <tspan class="p-val">100 kΩ</tspan></text>
+  <text class="p-sub" x="1360.0" y="302.0" text-anchor="middle">EN pull-down</text>
+  <rect x="1424" y="274" width="84" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1466.0" y="287.5" text-anchor="middle">C3 <tspan class="p-val">10 µF</tspan></text>
+  <text class="p-sub" x="1466.0" y="300.0" text-anchor="middle">+3V3_SW bulk</text>
+  <rect x="308" y="362" width="128" height="58" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text class="p-sub" x="372" y="375" text-anchor="middle" font-weight="700">VBUS Detect (2.50 V)</text>
+  <rect x="315" y="381" width="114" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="372.0" y="394.5" text-anchor="middle">R13, R12 <tspan class="p-val">100k / 100k</tspan></text>
+  <text class="p-sub" x="372.0" y="407.0" text-anchor="middle">VBUS_5V → GND</text>
+  <rect x="308" y="434" width="128" height="84" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text class="p-sub" x="372" y="447" text-anchor="middle" font-weight="700">Switched VBAT Sense</text>
+  <rect x="315" y="453" width="114" height="26" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="372.0" y="469.8" text-anchor="middle">R16, R14 <tspan class="p-val">220k / 100k</tspan></text>
+  <rect x="315" y="484" width="114" height="26" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="372.0" y="500.8" text-anchor="middle">C27 <tspan class="p-val">100 nF (RC)</tspan></text>
+  <rect x="384" y="682" width="88" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="428.0" y="695.5" text-anchor="middle">C17 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="428.0" y="708.0" text-anchor="middle">NRST filter</text>
+  <rect x="318" y="782" width="80" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="358.0" y="795.5" text-anchor="middle">C28 <tspan class="p-val">12 pF</tspan></text>
+  <text class="p-sub" x="358.0" y="808.0" text-anchor="middle">C0G load</text>
+  <rect x="404" y="782" width="80" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="444.0" y="795.5" text-anchor="middle">C29 <tspan class="p-val">12 pF</tspan></text>
+  <text class="p-sub" x="444.0" y="808.0" text-anchor="middle">C0G load</text>
+  <rect x="542" y="844" width="212" height="92" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text class="p-sub" x="648" y="859" text-anchor="middle" font-weight="700" fill="#1E40AF">U1 Internal SMPS (VDD11)</text>
+  <rect x="552" y="866" width="93" height="30" rx="4" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.4"/>
+  <text class="p-ref" x="598.5" y="879.5" text-anchor="middle">L2 <tspan class="p-val">2.2 µH</tspan></text>
+  <text class="p-sub" x="598.5" y="892.0" text-anchor="middle">SMPS_LX</text>
+  <rect x="651" y="866" width="93" height="30" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="697.5" y="879.5" text-anchor="middle">C5 <tspan class="p-val">10 µF</tspan></text>
+  <text class="p-sub" x="697.5" y="892.0" text-anchor="middle">VDDSMPS</text>
+  <rect x="552" y="901" width="192" height="28" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="648.0" y="914.5" text-anchor="middle">C6, C7 <tspan class="p-val">2× 2.2 µF</tspan></text>
+  <text class="p-sub" x="648.0" y="927.0" text-anchor="middle">VDD11 (pins 31, 62)</text>
+  <rect x="766" y="844" width="212" height="92" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text class="p-sub" x="872" y="859" text-anchor="middle" font-weight="700" fill="#1E40AF">U1 Rail Decoupling</text>
+  <rect x="776" y="866" width="192" height="30" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="872.0" y="879.5" text-anchor="middle">C14, C16, C18, C19 <tspan class="p-val">4× 100 nF</tspan></text>
+  <text class="p-sub" x="872.0" y="892.0" text-anchor="middle">+1V8 VDD / VDDA</text>
+  <rect x="776" y="901" width="192" height="28" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="872.0" y="914.5" text-anchor="middle">C24 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="872.0" y="927.0" text-anchor="middle">+3V3_SW (VDDUSB pin 48)</text>
+  <polyline class="w-tap" points="1132,506 1132,514"/>
+  <polyline class="w-tap" points="1232,506 1232,514"/>
+  <rect x="1088" y="514" width="88" height="30" rx="4" fill="#FFFBEB" stroke="#0D9488" stroke-width="1.4"/>
+  <text class="p-ref" x="1132.0" y="527.5" text-anchor="middle">C22 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="1132.0" y="540.0" text-anchor="middle">+1V8 VCCA</text>
+  <rect x="1188" y="514" width="88" height="30" rx="4" fill="#FFFBEB" stroke="#9333EA" stroke-width="1.4"/>
+  <text class="p-ref" x="1232.0" y="527.5" text-anchor="middle">C23 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="1232.0" y="540.0" text-anchor="middle">+3V3 VCCB</text>
+  <polyline class="w-tap" points="1452,656 1468,656"/>
+  <rect x="1468" y="640" width="88" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1512.0" y="653.5" text-anchor="middle">C21 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="1512.0" y="666.0" text-anchor="middle">+1V8 decouple</text>
+  <polyline class="w-tap" points="1452,770 1468,770"/>
+  <rect x="1468" y="754" width="88" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1512.0" y="767.5" text-anchor="middle">C25 <tspan class="p-val">100 nF</tspan></text>
+  <text class="p-sub" x="1512.0" y="780.0" text-anchor="middle">+1V8 decouple</text>
+  <rect x="1084" y="832" width="110" height="23" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1139.0" y="847.3" text-anchor="middle">R3 <tspan class="p-val">2.2 kΩ (R)</tspan></text>
+  <rect x="1084" y="858" width="110" height="23" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1139.0" y="873.3" text-anchor="middle">R1 <tspan class="p-val">1.0 kΩ (G)</tspan></text>
+  <rect x="1084" y="884" width="110" height="23" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text class="p-ref" x="1139.0" y="899.3" text-anchor="middle">R2 <tspan class="p-val">1.0 kΩ (B)</tspan></text>
+  <rect x="24" y="952" width="1552" height="42" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="foot" x="42" y="977"><tspan font-weight="700">BOM Accounting (46 Populated Parts / 24 SKUs):</tspan>  11 Active/I/O (U1–U5, U7, D1–D2, J1, MK1, Y1)  +  2 Inductors (L1–L2)  +  11 Resistors (R1–R6, R12–R16)  +  22 Capacitors (C1–C3, C5–C9, C12, C14, C16–C19, C21–C25, C27–C29).  All grounds return to solid In1.Cu plane.</text>
+</svg>
