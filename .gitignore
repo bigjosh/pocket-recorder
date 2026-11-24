@@ -1,5 +1,6 @@
 # KiCad backups and lock files
 *-backups/
+.history/
 *.lck
 *.bak
 *_autosave-*

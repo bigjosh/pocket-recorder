@@ -224,7 +224,7 @@ def register_all_symbols():
         ("16", "PA2_VBAT_EN",   "bidirectional"),
         ("17", "PA3",           "bidirectional"),
         ("20", "PA4",           "bidirectional"),
-        ("2",  "PC13_RTC_INT",  "input"),
+        ("2",  "PC13_RTC_INT",  "bidirectional"),
         ("8",  "PC0",           "bidirectional"),
         ("9",  "PC1",           "bidirectional"),
         ("10", "PC2",           "bidirectional"),
@@ -471,8 +471,8 @@ def place_part(sym_name, ref, val, footprint, mpn, x_u, y_u, pin_nets, stub_u=2,
 def build_schematic():
     register_all_symbols()
 
-    # BLOCK 1: OUTWARD POGO CLUSTER, USB ESD, VBUS DETECT & USB 3.3V LDO
-    add_section_box("1. OUTWARD 7-PAD CLUSTER, USB ESD & USB-ONLY 3.3V LDO", 6, 6, 74, 60)
+    # BLOCK 1: OUTWARD POGO CLUSTER, USB ESD & VBUS DETECT
+    add_section_box("1. OUTWARD 7-PAD CLUSTER, USB ESD & VBUS DETECT", 6, 6, 74, 60)
     for ref, net, y_u in [
         ("TP_GND", "GND", 14), ("TP_DP", "USB_DP", 20), ("TP_DM", "USB_DM", 26),
         ("TP_5V", "VBUS_5V", 32), ("TP_SWDIO", "SWDIO", 38),
@@ -482,20 +482,12 @@ def build_schematic():
 
     place_part(
         "USBLC6-2SC6Y", "D1", "USBLC6-2SC6Y",
-        "Package_TO_SOT_SMD:SOT-23-6", "USBLC6-2SC6Y", 37, 22,
+        "Package_TO_SOT_SMD:SOT-23-6", "USBLC6-2SC6Y", 42, 22,
         {"1": "USB_DP", "2": "GND", "3": "USB_DM", "4": "USB_DM_MCU", "5": "VBUS_5V", "6": "USB_DP_MCU"},
     )
-    place_part(
-        "AP2112K-3.3TRG1", "U6", "AP2112K-3.3TRG1",
-        "Package_TO_SOT_SMD:SOT-23-5", "AP2112K-3.3TRG1", 60, 22,
-        {"1": "VBUS_5V", "2": "GND", "3": "VBUS_5V", "5": "+3V3_USB"},
-    )
-    place_part("C_0603", "C13", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 37, 36, {"1": "VBUS_5V", "2": "GND"}, stub_u=1)
-    place_part("C_0603", "C10", "1uF",   "Resistor_SMD:R_0603_1608Metric", "CL10A105KB8NNNC", 52, 36, {"1": "VBUS_5V", "2": "GND"}, stub_u=1)
-    place_part("C_0603", "C11", "1uF",   "Resistor_SMD:R_0603_1608Metric", "CL10A105KB8NNNC", 66, 36, {"1": "+3V3_USB", "2": "GND"}, stub_u=1)
-    place_part("R_0603", "R13", "100k",  "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07100KL", 42, 49, {"1": "VBUS_5V", "2": "VBUS_DET"}, stub_u=1)
-    place_part("R_0603", "R12", "47k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0747KL",  60, 49, {"1": "VBUS_DET", "2": "GND"}, stub_u=1)
-    add_note("USB_DP/DM routed 90R diff pair; VDDUSB LDO draws 0uA on battery.", 10, 57)
+    place_part("R_0603", "R13", "100k", "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07100KL", 42, 42, {"1": "VBUS_5V", "2": "VBUS_DET"}, stub_u=1)
+    place_part("R_0603", "R12", "100k", "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07100KL", 60, 42, {"1": "VBUS_DET", "2": "GND"}, stub_u=1)
+    add_note("USB_DP/DM routed 90R diff pair; VDDUSB shares switched +3V3_SW LDO (0uA in Stop 2).", 10, 56)
 
     # BLOCK 2: POWER-PATH CHARGER (250mA), LIPO & 1.8V ALWAYS-ON BUCK
     add_section_box("2. LINEAR POWER-PATH CHARGER (BQ25185) & 1.8V ALWAYS-ON BUCK (TPS62840)", 78, 6, 162, 60)
@@ -522,17 +514,16 @@ def build_schematic():
         {"1": "GND", "2": "VSYS", "3": "GND", "4": "VSYS", "5": "GND", "6": "GND", "7": "BUCK_SW", "8": "+1V8"},
     )
     place_part("L_2016", "L1", "2.2uH", "Inductor_SMD:L_2016_Murata_DFE201610E", "DFE201610E-2R2M=P2", 144, 38, {"1": "BUCK_SW", "2": "+1V8"}, stub_u=1)
-    place_part("C_0603", "C4", "4.7uF", "Resistor_SMD:R_0603_1608Metric", "CL10A475KP8NNNC", 144, 46, {"1": "VSYS", "2": "GND"}, stub_u=1)
-    place_part("C_0603", "C2", "10uF",  "Resistor_SMD:R_0603_1608Metric", "CL10A106KP8NNNC", 144, 53, {"1": "+1V8", "2": "GND"}, stub_u=1)
-    add_note("R4=1.2k (250mA), R5=18k (500mA/4.2V), R6=10k fixed TS. Place U3/U4/L1 >=30mm from MK1.", 80, 58)
+    place_part("C_0603", "C2", "10uF",  "Resistor_SMD:R_0603_1608Metric", "CL10A106KP8NNNC", 144, 50, {"1": "+1V8", "2": "GND"}, stub_u=1)
+    add_note("R4=1.2k (250mA), R5=18k (500mA/4.2V), R6=10k fixed TS. C1 (10uF) shared for U3/U4 VSYS.", 80, 58)
 
     # BLOCK 3: SWITCHED VBAT ADC DIVIDER & ERC POWER FLAGS
     add_section_box("3. SWITCHED VBAT SENSE & ERC POWER FLAGS", 166, 6, 224, 60)
     place_part("R_0603", "R16", "220k", "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07220KL", 184, 20, {"1": "VBAT", "2": "VBAT_ADC"}, stub_u=1)
     place_part("R_0603", "R14", "100k", "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07100KL", 184, 28, {"1": "VBAT_ADC", "2": "VBAT_EN"}, stub_u=1)
-    place_part("C_0603", "C27", "10nF", "Resistor_SMD:R_0603_1608Metric", "CL10B103KB8NNNC",  184, 36, {"1": "VBAT_ADC", "2": "VBAT_EN"}, stub_u=1)
+    place_part("C_0603", "C27", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 184, 36, {"1": "VBAT_ADC", "2": "VBAT_EN"}, stub_u=1)
     add_note("FW: Drive VBAT_EN (PA2 OD) LOW,", 169, 44)
-    add_note("wait 5ms, sample PA1 (FT_a), then", 169, 48)
+    add_note("wait 35ms, sample PA1 (FT_a), then", 169, 48)
     add_note("disable ADC & release PA2 Hi-Z.", 169, 52)
 
     for idx, net in enumerate(["GND", "VBUS_5V", "+1V8", "VDD11"], 1):
@@ -547,10 +538,10 @@ def build_schematic():
         28: "SMPS_LX", 29: "+1V8", 30: "GND", 31: "VDD11", 32: "GND", 33: "+1V8",
         34: "CHG_STAT1", 35: "CHG_STAT2", 36: "LED_B", 37: "LED_R", 38: "LED_G",
         39: "SD_D0_1V8", 40: "SD_D1_1V8",
-        44: "USB_DM_MCU", 45: "USB_DP_MCU", 46: "SWDIO", 47: "GND", 48: "+3V3_USB",
+        44: "USB_DM_MCU", 45: "USB_DP_MCU", 46: "SWDIO", 47: "GND", 48: "+3V3_SW",
         49: "SWCLK", 51: "SD_D2_1V8", 52: "SD_D3_1V8", 53: "SD_CLK_1V8", 54: "SD_CMD_1V8",
         55: "PDM_CLK", 56: "PDM_DATA", 57: "SD_PWR_EN", 58: "I2C_SCL", 59: "I2C_SDA",
-        60: "BOOT0", 62: "VDD11", 63: "GND", 64: "+1V8",
+        60: "GND", 62: "VDD11", 63: "GND", 64: "+1V8",
     }
     place_part(
         "STM32U595RJT6Q", "U1", "STM32U595RJT6Q",
@@ -564,22 +555,19 @@ def build_schematic():
     place_part("C_0603", "C6", "2.2uF", "Resistor_SMD:R_0603_1608Metric", "CL10A225KP8NNNC", 114, 138, {"1": "VDD11", "2": "GND"}, stub_u=1)
     place_part("C_0603", "C7", "2.2uF", "Resistor_SMD:R_0603_1608Metric", "CL10A225KP8NNNC", 114, 146, {"1": "VDD11", "2": "GND"}, stub_u=1)
 
-    place_part("R_0603", "R7",  "10k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0710KL", 138, 126, {"1": "BOOT0", "2": "GND"}, stub_u=1)
     place_part("C_0603", "C17", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 138, 138, {"1": "NRST",  "2": "GND"}, stub_u=1)
 
     for ref, val, mpn, rail, y_u in [
-        ("C5",  "4.7uF", "CL10A475KP8NNNC", "+1V8",     74),
-        ("C14", "100nF", "CL10B104KB8NNNC", "+1V8",     82),
-        ("C15", "100nF", "CL10B104KB8NNNC", "+1V8",     90),
-        ("C16", "100nF", "CL10B104KB8NNNC", "+1V8",     98),
-        ("C18", "100nF", "CL10B104KB8NNNC", "+1V8",    106),
-        ("C19", "100nF", "CL10B104KB8NNNC", "+1V8",    114),
-        ("C20", "100nF", "CL10B104KB8NNNC", "+3V3_USB",122),
+        ("C5",  "10uF",  "CL10A106KP8NNNC", "+1V8",    74),
+        ("C14", "100nF", "CL10B104KB8NNNC", "+1V8",    84),
+        ("C16", "100nF", "CL10B104KB8NNNC", "+1V8",    94),
+        ("C18", "100nF", "CL10B104KB8NNNC", "+1V8",   104),
+        ("C19", "100nF", "CL10B104KB8NNNC", "+1V8",   114),
     ]:
         place_part("C_0603", ref, val, "Resistor_SMD:R_0603_1608Metric", mpn, 150, y_u, {"1": rail, "2": "GND"}, stub_u=1)
 
-    # BLOCK 5: PDM MICROPHONE, REVERSE-MOUNT RGB LED, RTC & BENCH 2x4 DEBUG
-    add_section_box("5. PDM MIC (T5837), RGB LED, RTC (RV-3032-C7) & 2x4 BENCH DEBUG", 6, 64, 74, 154)
+    # BLOCK 5: PDM MICROPHONE, REVERSE-MOUNT RGB LED, RTC & MAGNET HOLES
+    add_section_box("5. PDM MIC (T5837), RGB LED, RTC (RV-3032-C7) & MAGNET HOLES", 6, 64, 74, 154)
     place_part(
         "T5837_MIC", "MK1", "MMICT5837-00-012",
         "Audio:TDK_T5837_T5838_BottomPort", "MMICT5837-00-012", 22, 80,
@@ -595,18 +583,14 @@ def build_schematic():
     place_part("R_0603", "R3",  "2.2k",  "Resistor_SMD:R_0603_1608Metric", "RC0603FR-072K2L", 54, 86,  {"1": "LED_R", "2": "LED_R_K"}, stub_u=1)
     place_part("R_0603", "R1",  "1k",    "Resistor_SMD:R_0603_1608Metric", "RC0603FR-071KL",  54, 92,  {"1": "LED_G", "2": "LED_G_K"}, stub_u=1)
     place_part("R_0603", "R2",  "1k",    "Resistor_SMD:R_0603_1608Metric", "RC0603FR-071KL",  54, 98,  {"1": "LED_B", "2": "LED_B_K"}, stub_u=1)
-    place_part("C_0603", "C26", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 54, 104, {"1": "VSYS",  "2": "GND"},     stub_u=1)
 
     place_part(
         "RV-3032-C7", "U2", "RV-3032-C7",
         "Timer_RTC:MicroCrystal_RV-3032-C7", "RV-3032-C7-32.768KHZ-2.5PPM-TA-QC", 22, 124,
-        {"1": "RTC_VBACK", "2": "I2C_SDA", "3": "RTC_INT", "4": "GND", "5": "GND", "6": "+1V8", "7": "RTC_32K", "8": "I2C_SCL"},
+        {"1": "GND", "2": "I2C_SDA", "3": "RTC_INT", "4": "GND", "5": "GND", "6": "+1V8", "7": "RTC_32K", "8": "I2C_SCL"},
     )
-    place_part("C_0603", "C21", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 22, 140, {"1": "+1V8",      "2": "GND"},  stub_u=1)
-    place_part("R_0603", "R8",  "10k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0710KL", 42, 118, {"1": "I2C_SCL",   "2": "+1V8"}, stub_u=1)
-    place_part("R_0603", "R9",  "10k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0710KL", 42, 124, {"1": "I2C_SDA",   "2": "+1V8"}, stub_u=1)
-    place_part("R_0603", "R10", "10k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0710KL", 42, 130, {"1": "RTC_VBACK", "2": "GND"},  stub_u=1)
-    place_part("R_0603", "R11", "10k",   "Resistor_SMD:R_0603_1608Metric", "RC0603FR-0710KL", 42, 136, {"1": "RTC_INT",   "2": "+1V8"}, stub_u=1)
+    place_part("C_0603", "C21", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 22, 140, {"1": "+1V8", "2": "GND"}, stub_u=1)
+    add_note("FW: Enable STM32 internal pull-ups on PB6/PB7 (I2C <=100kHz) & PC13.", 10, 149)
 
     place_part(
         "MAGNET_HOLE", "MH1", "MAGNET_3x1.5_N",
@@ -619,16 +603,16 @@ def build_schematic():
         {}, in_bom="no",
     )
 
-    # BLOCK 6: SWITCHED 3.0V SD LDO, 4-BIT LEVEL TRANSLATOR & microSD SOCKET
-    add_section_box("6. SWITCHED 3.0V SD LDO, SDMMC TRANSLATOR (TXS02612) & microSD", 166, 64, 224, 154)
+    # BLOCK 6: SWITCHED 3.3V LDO (microSD + VDDUSB), 4-BIT LEVEL TRANSLATOR & microSD SOCKET
+    add_section_box("6. SWITCHED 3.3V LDO (SD + VDDUSB), TRANSLATOR (TXS02612) & microSD", 166, 64, 224, 154)
     place_part(
-        "TLV75530PDBVR", "U5", "TLV75530PDBVR",
-        "Package_TO_SOT_SMD:SOT-23-5", "TLV75530PDBVR", 184, 78,
-        {"1": "VSYS", "2": "GND", "3": "SD_PWR_EN", "5": "+3V0_SD"},
+        "AP2112K-3.3TRG1", "U5", "AP2112K-3.3TRG1",
+        "Package_TO_SOT_SMD:SOT-23-5", "AP2112K-3.3TRG1", 184, 78,
+        {"1": "VSYS", "2": "GND", "3": "SD_PWR_EN", "5": "+3V3_SW"},
     )
     place_part("R_0603", "R15", "100k", "Resistor_SMD:R_0603_1608Metric", "RC0603FR-07100KL", 184, 91, {"1": "SD_PWR_EN", "2": "GND"}, stub_u=1)
     place_part("C_0603", "C12", "1uF",  "Resistor_SMD:R_0603_1608Metric", "CL10A105KB8NNNC",  208, 76, {"1": "VSYS",      "2": "GND"}, stub_u=1)
-    place_part("C_0603", "C3",  "10uF", "Resistor_SMD:R_0603_1608Metric", "CL10A106KP8NNNC",  208, 84, {"1": "+3V0_SD",   "2": "GND"}, stub_u=1)
+    place_part("C_0603", "C3",  "10uF", "Resistor_SMD:R_0603_1608Metric", "CL10A106KP8NNNC",  208, 84, {"1": "+3V3_SW",   "2": "GND"}, stub_u=1)
 
     place_part(
         "TXS02612RTWR", "U7", "TXS02612RTWR",
@@ -636,26 +620,26 @@ def build_schematic():
         {
             "1": "SD_D2_1V8", "2": "GND", "3": "SD_D3_1V8", "4": "SD_CMD_1V8", "5": "+1V8",
             "6": "SD_D0_1V8", "7": "SD_D1_1V8", "9": "SD_CLK_1V8", "11": "GND",
-            "16": "SD_D1_3V", "17": "+3V0_SD", "18": "SD_D0_3V", "19": "SD_CLK_3V",
-            "20": "SD_CMD_3V", "21": "+3V0_SD", "22": "SD_D3_3V", "23": "SD_D2_3V",
+            "16": "SD_D1_3V", "17": "+3V3_SW", "18": "SD_D0_3V", "19": "SD_CLK_3V",
+            "20": "SD_CMD_3V", "21": "+3V3_SW", "22": "SD_D3_3V", "23": "SD_D2_3V",
             "24": "GND", "25": "GND",
         },
         stub_u=1,
     )
     place_part("C_0603", "C22", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 182, 140, {"1": "+1V8",    "2": "GND"}, stub_u=1)
-    place_part("C_0603", "C23", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 182, 147, {"1": "+3V0_SD", "2": "GND"}, stub_u=1)
+    place_part("C_0603", "C23", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 182, 147, {"1": "+3V3_SW", "2": "GND"}, stub_u=1)
 
     place_part(
         "47219-2001", "J1", "47219-2001",
         "Connector_Card:microSD_HC_Molex_47219-2001", "47219-2001", 210, 118,
         {
-            "1": "SD_D2_3V", "2": "SD_D3_3V", "3": "SD_CMD_3V", "4": "+3V0_SD",
+            "1": "SD_D2_3V", "2": "SD_D3_3V", "3": "SD_CMD_3V", "4": "+3V3_SW",
             "5": "SD_CLK_3V", "6": "GND", "7": "SD_D0_3V", "8": "SD_D1_3V",
             "SH1": "GND", "SH2": "GND", "SH3": "GND", "SH4": "GND",
         },
         stub_u=1,
     )
-    place_part("C_0603", "C24", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 210, 140, {"1": "+3V0_SD", "2": "GND"}, stub_u=1)
+    place_part("C_0603", "C24", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 210, 140, {"1": "+3V3_SW", "2": "GND"}, stub_u=1)
 
     lib_block = "\n".join(LIB_DEFS.values())
     items_block = "\n".join(SCH_ITEMS)

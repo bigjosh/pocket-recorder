@@ -32,7 +32,7 @@ MIC_X, MIC_Y = 11.25, 42.5
 VENT_VIA_KEEP_R = 3.45
 
 USB_NETS = {"USB_DP", "USB_DM", "USB_DP_MCU", "USB_DM_MCU"}
-POWER_NETS = {"VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V0_SD", "+3V3_USB", "GND", "BUCK_SW", "SMPS_LX"}
+POWER_NETS = {"VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V3_SW", "GND", "BUCK_SW", "SMPS_LX"}
 
 VIA_SIZE = 0.45
 VIA_DRILL = 0.20
@@ -47,7 +47,7 @@ def net_widths(net, fine_pitch=False):
     """Return (w_bcu, w_in2) used consistently for BOTH obstacle checking and drawing."""
     if net in USB_NETS:
         return (0.20, 0.20)
-    if net in ("VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V0_SD", "+3V3_USB"):
+    if net in ("VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V3_SW"):
         return (0.15 if fine_pitch else 0.18, 0.20)
     if net == "VDD11":
         return (0.15, 0.18)
@@ -1505,15 +1505,17 @@ class BoardRouter:
         return -1
 
     def to_sexp(self):
+        sys.path.insert(0, str(WORKSPACE))
+        import build_pocket_recorder as bpr
         lines = []
         for net, lyr, w, x1, y1, x2, y2 in self.all_segs():
-            nid = self.nets[net]
+            nid = bpr.NET_ID[net]
             lines.append(
                 f'  (segment (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) '
                 f'(width {w:.3f}) (layer "{lyr}") (net {nid}) (uuid "{uid()}"))'
             )
         for net, x, y, sz, dr in self.all_vias():
-            nid = self.nets[net]
+            nid = bpr.NET_ID[net]
             lines.append(
                 f'  (via (at {x:.3f} {y:.3f}) (size {sz:.3f}) (drill {dr:.3f}) '
                 f'(layers "F.Cu" "B.Cu") (net {nid}) (uuid "{uid()}"))'
@@ -1594,10 +1596,10 @@ def main():
 
     router.v18_done = set()
     init_gnd_pre = [
-        ("U1", "63"), ("U2", "4"), ("R7", "2"), ("C18", "2"), ("C20", "2"),
+        ("U1", "63"), ("U1", "60"), ("U2", "4"), ("U2", "1"), ("C18", "2"), ("C24", "2"),
         ("C21", "2"), ("U5", "2"), ("Y1", "4"), ("C2", "2"), ("C22", "2"),
         ("D1", "2"), ("J1", "SH2"), ("C28", "2"), ("C12", "2"), ("C3", "2"),
-        ("C4", "2"), ("C13", "2"), ("C23", "2"), ("R12", "2"),
+        ("C23", "2"), ("R12", "2"),
     ]
     pre_anchor_plane_list(router, "GND", init_gnd_pre)
 

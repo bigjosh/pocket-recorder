@@ -26,9 +26,9 @@ def uid():
 # 1. NETLIST DEFINITION
 # ==============================================================================
 NETS = [
-    "", "GND", "VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V0_SD", "+3V3_USB",
+    "", "GND", "VBUS_5V", "VSYS", "VBAT", "+1V8", "+3V3_SW",
     "USB_DP", "USB_DM", "USB_DP_MCU", "USB_DM_MCU", "VBUS_DET",
-    "SWDIO", "SWCLK", "NRST", "BOOT0",
+    "SWDIO", "SWCLK", "NRST",
     "PDM_CLK", "PDM_DATA", "LED_R", "LED_G", "LED_B",
     "LED_R_K", "LED_G_K", "LED_B_K",
     "VBAT_ADC", "VBAT_EN", "CHG_STAT1", "CHG_STAT2",
@@ -37,7 +37,7 @@ NETS = [
     "SD_PWR_EN",
     "SD_D0_1V8", "SD_D1_1V8", "SD_D2_1V8", "SD_D3_1V8", "SD_CLK_1V8", "SD_CMD_1V8",
     "SD_D0_3V", "SD_D1_3V", "SD_D2_3V", "SD_D3_3V", "SD_CLK_3V", "SD_CMD_3V",
-    "I2C_SCL", "I2C_SDA", "RTC_32K", "RTC_INT", "RTC_VBACK",
+    "I2C_SCL", "I2C_SDA", "RTC_32K", "RTC_INT",
     "HSE_IN", "HSE_OUT",
 ]
 NET_ID = {name: i for i, name in enumerate(NETS)}
@@ -107,7 +107,7 @@ KICAD_PRO = {
             "USB_DP": "USB_HS_90R", "USB_DM": "USB_HS_90R",
             "USB_DP_MCU": "USB_HS_90R", "USB_DM_MCU": "USB_HS_90R",
             "VBUS_5V": "Power", "VSYS": "Power", "VBAT": "Power",
-            "+1V8": "Power", "+3V0_SD": "Power", "+3V3_USB": "Power",
+            "+1V8": "Power", "+3V3_SW": "Power",
             "GND": "Power", "BUCK_SW": "Power", "SMPS_LX": "Power",
         },
     },
@@ -258,8 +258,7 @@ MPN_MAP = {
     "U2": "RV-3032-C7-32.768KHZ-2.5PPM-TA-QC",
     "U3": "BQ25185DLHR",
     "U4": "TPS62840DLCR",
-    "U5": "TLV75530PDBVR",
-    "U6": "AP2112K-3.3TRG1",
+    "U5": "AP2112K-3.3TRG1",
     "U7": "TXS02612RTWR",
     "D1": "USBLC6-2SC6Y",
     "D2": "XZMDKCBDDG45S-9",
@@ -273,12 +272,7 @@ MPN_MAP = {
     "R4": "RC0603FR-071K2L",
     "R5": "RC0603FR-0718KL",
     "R6": "RC0603FR-0710KL",
-    "R7": "RC0603FR-0710KL",
-    "R8": "RC0603FR-0710KL",
-    "R9": "RC0603FR-0710KL",
-    "R10": "RC0603FR-0710KL",
-    "R11": "RC0603FR-0710KL",
-    "R12": "RC0603FR-0747KL",
+    "R12": "RC0603FR-07100KL",
     "R13": "RC0603FR-07100KL",
     "R14": "RC0603FR-07100KL",
     "R15": "RC0603FR-07100KL",
@@ -286,30 +280,23 @@ MPN_MAP = {
     "C1": "CL10A106KP8NNNC",
     "C2": "CL10A106KP8NNNC",
     "C3": "CL10A106KP8NNNC",
-    "C4": "CL10A475KP8NNNC",
-    "C5": "CL10A475KP8NNNC",
+    "C5": "CL10A106KP8NNNC",
     "C6": "CL10A225KP8NNNC",
     "C7": "CL10A225KP8NNNC",
     "C8": "CL10A105KB8NNNC",
     "C9": "CL10A105KB8NNNC",
-    "C10": "CL10A105KB8NNNC",
-    "C11": "CL10A105KB8NNNC",
     "C12": "CL10A105KB8NNNC",
-    "C13": "CL10B104KB8NNNC",
     "C14": "CL10B104KB8NNNC",
-    "C15": "CL10B104KB8NNNC",
     "C16": "CL10B104KB8NNNC",
     "C17": "CL10B104KB8NNNC",
     "C18": "CL10B104KB8NNNC",
     "C19": "CL10B104KB8NNNC",
-    "C20": "CL10B104KB8NNNC",
     "C21": "CL10B104KB8NNNC",
     "C22": "CL10B104KB8NNNC",
     "C23": "CL10B104KB8NNNC",
     "C24": "CL10B104KB8NNNC",
     "C25": "CL10B104KB8NNNC",
-    "C26": "CL10B104KB8NNNC",
-    "C27": "CL10B103KB8NNNC",
+    "C27": "CL10B104KB8NNNC",
     "C28": "CL10C120JB8NNNC",
     "C29": "CL10C120JB8NNNC",
     "TP_GND": "ENIG_3x3mm",
@@ -340,7 +327,6 @@ def model_block_for_ref(ref):
         "U3":  ("Package_DFN_QFN.3dshapes/Texas_DLH0010A_WSON-10-1EP_2.2x2mm_P0.4mm_EP0.9x1.5mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "U4":  ("Package_DFN_QFN.3dshapes/DFN-8-1EP_2x2mm_P0.5mm_EP0.6x1.2mm.step", (0, 0, 0), (0.75, 1.0, 1.0), (0, 0, 0)),
         "U5":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-5.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
-        "U6":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-5.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "U7":  ("Package_DFN_QFN.3dshapes/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "D1":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-6.step", (0, 0, 0), (1, 1, 1), (0, 0, 90)),
         "D2":  ("LED_SMD.3dshapes/LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
@@ -676,10 +662,10 @@ STM32_PINS = {
     28: "SMPS_LX", 29: "+1V8", 30: "GND", 31: "VDD11", 32: "GND", 33: "+1V8",
     34: "CHG_STAT1", 35: "CHG_STAT2", 36: "LED_B", 37: "LED_R", 38: "LED_G",
     39: "SD_D0_1V8", 40: "SD_D1_1V8",
-    44: "USB_DM_MCU", 45: "USB_DP_MCU", 46: "SWDIO", 47: "GND", 48: "+3V3_USB",
+    44: "USB_DM_MCU", 45: "USB_DP_MCU", 46: "SWDIO", 47: "GND", 48: "+3V3_SW",
     49: "SWCLK", 51: "SD_D2_1V8", 52: "SD_D3_1V8", 53: "SD_CLK_1V8", 54: "SD_CMD_1V8",
     55: "PDM_CLK", 56: "PDM_DATA", 57: "SD_PWR_EN", 58: "I2C_SCL", 59: "I2C_SDA",
-    60: "BOOT0", 62: "VDD11", 63: "GND", 64: "+1V8",
+    60: "GND", 62: "VDD11", 63: "GND", 64: "+1V8",
 }
 
 
@@ -747,9 +733,6 @@ def build_pcb(extra_routing=""):
     fps.append(fp_sot23_6("D1", "USBLC6-2SC6Y", 15.0, 5.2, 0, {
         1: "USB_DP", 2: "GND", 3: "USB_DM", 4: "USB_DM_MCU", 5: "VBUS_5V", 6: "USB_DP_MCU"
     }))
-    fps.append(fp_sot23_5("U6", "AP2112K-3.3TRG1", 21.0, 4.4, 0, {
-        1: "VBUS_5V", 2: "GND", 3: "VBUS_5V", 5: "+3V3_USB"
-    }))
     fps.append(fp_wson10("U3", "BQ25185DLHR", 25.6, 6.4, 0, {
         1: "VSYS", 2: "VBAT", 3: "CHG_STAT2", 4: "GND", 5: "GND",
         6: "BQ_TS", 7: "BQ_ILIM", 8: "BQ_ISET", 9: "CHG_STAT1", 10: "VBUS_5V", 11: "GND"
@@ -761,25 +744,26 @@ def build_pcb(extra_routing=""):
     fps.append(fp_ind2016("L2", "2.2uH", 9.6, 6.4, 180, "SMPS_LX", "VDD11"))
     fps.append(fp_xtal3225("Y1", "16MHz", 3.0, 15.5, 90, "HSE_IN", "HSE_OUT"))
     fps.append(fp_rv3032("U2", "RV-3032-C7", 3.4, 22.8, 0, {
-        1: "RTC_VBACK", 2: "I2C_SDA", 3: "RTC_INT", 4: "GND",
+        1: "GND", 2: "I2C_SDA", 3: "RTC_INT", 4: "GND",
         5: "GND", 6: "+1V8", 7: "RTC_32K", 8: "I2C_SCL"
     }))
     # U7 placed at (6.45, 29.85) — cleanly outside the F.Mask thumbprint so ALL 1V8/3V pins can drop vias!
     fps.append(fp_wqfn24("U7", "TXS02612RTWR", 6.45, 29.85, 0, {
         1: "SD_D2_1V8", 2: "GND", 3: "SD_D3_1V8", 4: "SD_CMD_1V8", 5: "+1V8",
         6: "SD_D0_1V8", 7: "SD_D1_1V8", 9: "SD_CLK_1V8", 11: "GND",
-        16: "SD_D1_3V", 17: "+3V0_SD", 18: "SD_D0_3V", 19: "SD_CLK_3V",
-        20: "SD_CMD_3V", 21: "+3V0_SD", 22: "SD_D3_3V", 23: "SD_D2_3V",
+        16: "SD_D1_3V", 17: "+3V3_SW", 18: "SD_D0_3V", 19: "SD_CLK_3V",
+        20: "SD_CMD_3V", 21: "+3V3_SW", 22: "SD_D3_3V", 23: "SD_D2_3V",
         24: "GND", 25: "GND"
     }))
-    fps.append(fp_sot23_5("U5", "TLV75530PDBVR", 4.2, 35.6, 0, {
-        1: "VSYS", 2: "GND", 3: "SD_PWR_EN", 5: "+3V0_SD"
+    # Single switched 3.3 V 600 mA LDO (AP2112K-3.3TRG1) powers BOTH microSD (+TXS02612) AND STM32 VDDUSB
+    fps.append(fp_sot23_5("U5", "AP2112K-3.3TRG1", 4.2, 35.6, 0, {
+        1: "VSYS", 2: "GND", 3: "SD_PWR_EN", 5: "+3V3_SW"
     }))
     # J1 at (21.2, 30.60) rot=0: Molex 47219-2001 hinged clamshell microSD socket
     # Body [14.40..28.00, 23.35..37.85], outer shield pads [13.60..28.80] — strictly inside [1..29, 1..47]!
     # Lid flips open upward 90 deg -> zero slide-out clearance required!
     fps.append(fp_molex_47219_2001("J1", "47219-2001", 21.2, 30.60, 0, {
-        1: "SD_D2_3V", 2: "SD_D3_3V", 3: "SD_CMD_3V", 4: "+3V0_SD",
+        1: "SD_D2_3V", 2: "SD_D3_3V", 3: "SD_CMD_3V", 4: "+3V3_SW",
         5: "SD_CLK_3V", 6: "GND", 7: "SD_D0_3V", 8: "SD_D1_3V",
     }))
     fps.append(fp_t5837("MK1", "MMICT5837-00-012", 11.25, 42.5, 0, {
@@ -790,7 +774,7 @@ def build_pcb(extra_routing=""):
     }))
     fps.append(fp_bat_pads(24.6, 45.4))
 
-    # --- 0603 Passives (Resistors & Capacitors, collision-free, clear of dogbone vias, magnets & SD card) ---
+    # --- 0603 Passives (Simplified 46-part holistic BOM: consolidated values, zero redundant caps/pull-ups) ---
     passives = [
         # LED resistors (U2) below J1, above D2
         ("R1", "1k",   16.2, 39.2, 0, "LED_G", "LED_G_K"),
@@ -800,46 +784,33 @@ def build_pcb(extra_routing=""):
         ("R6", "10k",  24.0,  3.1, 180, "BQ_TS",   "GND"),
         ("R5", "18k",  28.48, 6.7, 270, "BQ_ILIM", "GND"),
         ("R4", "1.2k", 28.48, 9.8, 270, "BQ_ISET", "GND"),
-        # BOOT0 (right below U1.60 -> 2mm straight drop!), I2C pull-ups, RTC VBACKUP/nINT (tucked left of U7)
-        ("R7",  "10k",  9.6, 22.6, 270, "BOOT0",     "GND"),
-        ("R8",  "10k",  2.0, 26.0, 90,  "I2C_SCL",   "+1V8"),
-        ("R9",  "10k",  3.4, 26.0, 90,  "I2C_SDA",   "+1V8"),
-        ("R10", "10k",  2.0, 29.4, 90,  "RTC_VBACK", "GND"),
-        ("R11", "10k",  2.0, 32.8, 90,  "RTC_INT",   "+1V8"),
-        # VBUS detect divider, VBAT switched divider, SD_PWR_EN pull-down
-        ("R12", "47k",  20.5,  7.2, 0, "VBUS_DET",  "GND"),
+        # VBUS detect divider (100k/100k -> 2.5V into 5.5V FT PA0), VBAT switched divider, SD_PWR_EN pull-down
+        ("R12", "100k", 20.5,  7.2, 0, "VBUS_DET",  "GND"),
         ("R13", "100k", 20.5,  9.0, 0, "VBUS_5V",   "VBUS_DET"),
         ("R14", "100k", 21.0, 16.0, 0, "VBAT_ADC",  "VBAT_EN"),
         ("R15", "100k",  7.6, 36.2, 0, "SD_PWR_EN", "GND"),
         ("R16", "220k", 21.0, 17.8, 0, "VBAT",      "VBAT_ADC"),
-        # Bulk & Decoupling Capacitors (0603)
-        ("C1",  "10uF",  26.2,  9.0, 0,  "VSYS",     "GND"),
+        # Bulk & Decoupling Capacitors (0603, consolidated to 10uF / 2.2uF / 1uF / 100nF / 12pF)
+        ("C1",  "10uF",  25.2,  8.8, 0,  "VSYS",     "GND"),
         ("C2",  "10uF",  21.6, 13.8, 0,  "+1V8",     "GND"),
-        ("C3",  "10uF",  10.8, 35.4, 0,  "+3V0_SD",  "GND"),
-        ("C4",  "4.7uF", 23.4,  8.8, 0,  "VSYS",     "GND"),
-        ("C5",  "4.7uF",  5.8,  6.8, 0,  "+1V8",     "GND"),
+        ("C3",  "10uF",  10.8, 35.4, 0,  "+3V3_SW",  "GND"),
+        ("C5",  "10uF",   5.8,  6.8, 0,  "+1V8",     "GND"),
         ("C6",  "2.2uF",  9.6,  4.0, 0,  "VDD11",    "GND"),
         ("C7",  "2.2uF", 11.8, 22.8, 0,  "VDD11",    "GND"),
         ("C8",  "1uF",   24.4,  1.6, 0,  "VBUS_5V",  "GND"),
         ("C9",  "1uF",   24.4, 17.4, 90, "VBAT",     "GND"),
-        ("C10", "1uF",   18.0,  2.4, 0,  "VBUS_5V",  "GND"),
-        ("C11", "1uF",   21.0,  1.8, 0,  "+3V3_USB", "GND"),
         ("C12", "1uF",    1.9, 36.2, 90, "VSYS",     "GND"),
-        ("C13", "100nF", 15.0,  2.4, 0,  "VBUS_5V",  "GND"),
-        ("C14", "100nF",  6.0,  2.4, 0,  "+1V8",     "GND"),
-        ("C15", "100nF",  6.0,  4.0, 0,  "+1V8",     "GND"),
+        ("C14", "100nF",  6.0,  4.0, 0,  "+1V8",     "GND"),
         ("C16", "100nF",  3.0,  8.8, 0,  "+1V8",     "GND"),
         ("C17", "100nF",  3.0, 10.6, 0,  "NRST",     "GND"),
         ("C18", "100nF", 19.6, 11.4, 90, "+1V8",     "GND"),
         ("C19", "100nF", 14.7, 22.8, 0,  "+1V8",     "GND"),
-        ("C20", "100nF", 19.6, 19.6, 0,  "+3V3_USB", "GND"),
         ("C21", "100nF",  3.8, 20.8, 0,  "+1V8",     "GND"),
         ("C22", "100nF",  6.2, 25.4, 0,  "+1V8",     "GND"),
-        ("C23", "100nF", 11.0, 32.8, 180, "+3V0_SD", "GND"),
-        ("C24", "100nF",  4.2, 38.6, 0,  "+3V0_SD",  "GND"),
+        ("C23", "100nF", 11.0, 32.8, 180, "+3V3_SW", "GND"),
+        ("C24", "100nF", 19.6, 19.6, 0,  "+3V3_SW",  "GND"),
         ("C25", "100nF",  6.2, 42.5, 90, "+1V8",     "GND"),
-        ("C26", "100nF", 15.4, 42.5, 90, "VSYS",     "GND"),
-        ("C27", "10nF",  22.6, 19.6, 0,  "VBAT_ADC", "VBAT_EN"),
+        ("C27", "100nF", 22.6, 19.6, 0,  "VBAT_ADC", "VBAT_EN"),
         ("C28", "12pF",   1.9, 18.6, 270, "HSE_IN",   "GND"),
         ("C29", "12pF",   3.0, 12.6, 0,  "HSE_OUT",  "GND"),
     ]
@@ -940,8 +911,7 @@ BOM_ROWS = [
     ("U2", 1, "RV-3032-C7-32.768KHZ-2.5PPM-TA-QC", "Micro Crystal", "SON-8", "RTC +/-2.5ppm 32.768kHz CLKOUT", "https://www.digikey.com/en/products/detail/micro-crystal-ag/RV-3032-C7-32-768KHZ-2-5PPM-TA-QC/16273061"),
     ("U3", 1, "BQ25185DLHR", "Texas Instruments", "WSON-10", "Linear Power-Path Charger 250mA", "https://www.digikey.com/en/products/detail/texas-instruments/BQ25185DLHR/21769368"),
     ("U4", 1, "TPS62840DLCR", "Texas Instruments", "VSON-HR-8", "1.8V Always-On Buck 60nA Iq", "https://www.digikey.com/en/products/detail/texas-instruments/TPS62840DLCR/10445071"),
-    ("U5", 1, "TLV75530PDBVR", "Texas Instruments", "SOT-23-5", "Switched 3.0V 500mA SD LDO", "https://www.digikey.com/en/products/detail/texas-instruments/TLV75530PDBVR/9356540"),
-    ("U6", 1, "AP2112K-3.3TRG1", "Diodes Inc.", "SOT-23-5", "USB-Only 3.3V LDO for VDDUSB", "https://www.digikey.com/en/products/detail/diodes-incorporated/AP2112K-3-3TRG1/4470746"),
+    ("U5", 1, "AP2112K-3.3TRG1", "Diodes Inc.", "SOT-23-5", "Switched 3.3V 600mA LDO (microSD + VDDUSB)", "https://www.digikey.com/en/products/detail/diodes-incorporated/AP2112K-3-3TRG1/4470746"),
     ("U7", 1, "TXS02612RTWR", "Texas Instruments", "WQFN-24", "4-Bit SDMMC Level Translator (Ioff)", "https://www.digikey.com/en/products/detail/texas-instruments/TXS02612RTWR/1965237"),
     ("D1", 1, "USBLC6-2SC6Y", "STMicroelectronics", "SOT-23-6", "USB 2.0 HS ESD Protection", "https://www.digikey.com/en/products/detail/stmicroelectronics/USBLC6-2SC6Y/2819177"),
     ("D2", 1, "XZMDKCBDDG45S-9", "SunLED", "4-PLCC Bottom", "Reverse-Mount RGB LED", "https://www.digikey.com/en/products/detail/sunled/XZMDKCBDDG45S-9/4902045"),
@@ -952,16 +922,13 @@ BOM_ROWS = [
     ("R3", 1, "RC0603FR-072K2L", "Yageo", "0603", "2.2k 1% (LED R)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-072K2L/727016"),
     ("R4", 1, "RC0603FR-071K2L", "Yageo", "0603", "1.2k 1% (BQ25185 ISET 250mA)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-071K2L/726852"),
     ("R5", 1, "RC0603FR-0718KL", "Yageo", "0603", "18k 1% (BQ25185 ILIM/VSET)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0718KL/726989"),
-    ("R6-R11", 6, "RC0603FR-0710KL", "Yageo", "0603", "10k 1% (TS, BOOT0, I2C, RTC)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710KL/726880"),
-    ("R12", 1, "RC0603FR-0747KL", "Yageo", "0603", "47k 1% (VBUS_DET bot)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0747KL/727253"),
-    ("R13-R15", 3, "RC0603FR-07100KL", "Yageo", "0603", "100k 1% (VBUS top, VBAT bot, SD_EN PD)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889"),
+    ("R6", 1, "RC0603FR-0710KL", "Yageo", "0603", "10k 1% (BQ25185 fixed TS)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710KL/726880"),
+    ("R12-R15", 4, "RC0603FR-07100KL", "Yageo", "0603", "100k 1% (VBUS div, VBAT bot, SD_EN PD)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-07100KL/726889"),
     ("R16", 1, "RC0603FR-07220KL", "Yageo", "0603", "220k 1% (VBAT sense top)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-07220KL/727062"),
-    ("C1-C3", 3, "CL10A106KP8NNNC", "Samsung", "0603", "10uF 10V X5R", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A106KP8NNNC/3886850"),
-    ("C4,C5", 2, "CL10A475KP8NNNC", "Samsung", "0603", "4.7uF 10V X5R", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A475KP8NNNC/3886702"),
+    ("C1-C3,C5", 4, "CL10A106KP8NNNC", "Samsung", "0603", "10uF 10V X5R (VSYS, +1V8, +3V3_SW, VDDSMPS)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A106KP8NNNC/3886850"),
     ("C6,C7", 2, "CL10A225KP8NNNC", "Samsung", "0603", "2.2uF 10V X5R (VDD11)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A225KP8NNNC/3886743"),
-    ("C8-C12", 5, "CL10A105KB8NNNC", "Samsung", "0603", "1uF 50V X5R", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A105KB8NNNC/3887518"),
-    ("C13-C26", 14, "CL10B104KB8NNNC", "Samsung", "0603", "100nF 50V X7R", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658"),
-    ("C27", 1, "CL10B103KB8NNNC", "Samsung", "0603", "10nF 50V X7R (VBAT ADC)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B103KB8NNNC/3886667"),
+    ("C8,C9,C12", 3, "CL10A105KB8NNNC", "Samsung", "0603", "1uF 50V X5R (VBUS, VBAT, U5 IN)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A105KB8NNNC/3887518"),
+    ("C14,C16-C19,C21-C25,C27", 11, "CL10B104KB8NNNC", "Samsung", "0603", "100nF 50V X7R (Decoupling, NRST, VBAT ADC)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658"),
     ("C28,C29", 2, "CL10C120JB8NNNC", "Samsung", "0603", "12pF 50V C0G (16MHz HSE)", "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10C120JB8NNNC/3886912"),
 ]
 

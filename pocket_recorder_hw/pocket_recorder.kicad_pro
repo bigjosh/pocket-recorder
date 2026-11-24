@@ -63,8 +63,7 @@
       "VSYS": "Power",
       "VBAT": "Power",
       "+1V8": "Power",
-      "+3V0_SD": "Power",
-      "+3V3_USB": "Power",
+      "+3V3_SW": "Power",
       "GND": "Power",
       "BUCK_SW": "Power",
       "SMPS_LX": "Power"

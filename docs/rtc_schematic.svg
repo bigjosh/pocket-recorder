@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460">
+  <defs>
+    <style>
+      .bg       { fill: #FAFAFA; }
+      .border   { fill: none; stroke: #D0D7DE; stroke-width: 1.5; }
+      .title    { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #1F2328; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #57606A; }
+      .note     { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #424A53; }
+      .ic-box   { fill: #FFFDF5; stroke: #8B1E1E; stroke-width: 2.2; rx: 4; }
+      .ic-mcu   { fill: #F4F8FF; stroke: #1D4ED8; stroke-width: 2.2; rx: 4; }
+      .ic-ref   { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1F2328; }
+      .ic-part  { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; font-weight: 600; fill: #57606A; }
+      .pin-name { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; font-weight: 600; fill: #1F2328; }
+      .pin-num  { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #8B1E1E; }
+      .pin-mcu  { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #1D4ED8; }
+      .wire     { fill: none; stroke: #0F766E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .pwr      { fill: none; stroke: #C81E1E; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .gnd      { fill: none; stroke: #374151; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .net      { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 700; fill: #0F766E; }
+      .pwr-lbl  { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #C81E1E; }
+      .gnd-lbl  { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 700; fill: #374151; }
+      .ref      { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #1F2328; }
+      .val      { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #57606A; }
+      .tag-bg   { fill: #EEF2FF; stroke: #C7D2FE; stroke-width: 1; rx: 3; }
+      .tag-txt  { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #3730A3; }
+      .jdot-p   { fill: #C81E1E; }
+      .jdot-g   { fill: #374151; }
+    </style>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect class="bg" x="0" y="0" width="920" height="460"/>
+  <rect class="border" x="12" y="12" width="896" height="436" rx="6"/>
+
+  <!-- Header -->
+  <text class="title" x="30" y="42">Pocket Recorder — Simplified RTC Subsystem (U2: RV-3032-C7)</text>
+  <text class="subtitle" x="30" y="60">Always-On 1.8 V Supply  |  Internal STM32 Pull-Ups (Zero External Resistors)  |  32.768 kHz ±2.5 ppm LSE Bypass</text>
+  <line x1="28" y1="70" x2="892" y2="70" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- ==================== +1V8_AON POWER RAIL (y = 104) ==================== -->
+  <line class="pwr" x1="118" y1="104" x2="210" y2="104"/>
+  <!-- +1V8 rail symbol on left -->
+  <polyline class="pwr" points="106,104 118,104"/>
+  <polyline class="pwr" points="114,96 118,104 114,112"/>
+  <text class="pwr-lbl" x="32" y="108">+1V8_AON</text>
+
+  <!-- Drops from +1V8 rail -->
+  <!-- To C21 (x=145) -->
+  <circle class="jdot-p" cx="145" cy="104" r="3.5"/>
+  <line class="pwr" x1="145" y1="104" x2="145" y2="136"/>
+  <!-- To U2 VDD pin 6 (x=210) -->
+  <polyline class="pwr" points="210,104 210,165 250,165"/>
+
+  <!-- ==================== C21 DECOUPLING CAP (x = 145) ==================== -->
+  <line stroke="#1F2328" stroke-width="2.6" x1="131" y1="136" x2="159" y2="136"/>
+  <line stroke="#1F2328" stroke-width="2.6" x1="131" y1="146" x2="159" y2="146"/>
+  <line class="gnd" x1="145" y1="146" x2="145" y2="180"/>
+  <!-- GND triangle under C21 -->
+  <polygon fill="none" stroke="#374151" stroke-width="2" points="135,180 155,180 145,192"/>
+  <text class="gnd-lbl" x="134" y="206">GND</text>
+  <text class="ref" x="102" y="138">C21</text>
+  <text class="val" x="92" y="152">100 nF</text>
+
+  <!-- ==================== U2 VBACKUP, EVI & VSS DIRECT TO GND ==================== -->
+  <polyline class="gnd" points="250,215 205,215 205,342"/>
+  <line class="gnd" x1="250" y1="265" x2="205" y2="265"/>
+  <circle class="jdot-g" cx="205" cy="265" r="3.5"/>
+  <line class="gnd" x1="250" y1="315" x2="205" y2="315"/>
+  <circle class="jdot-g" cx="205" cy="315" r="3.5"/>
+  <polygon fill="none" stroke="#374151" stroke-width="2" points="195,342 215,342 205,354"/>
+  <text class="gnd-lbl" x="194" y="368">GND</text>
+
+  <!-- ==================== DIRECT SIGNAL WIRES U2 -> U1 ==================== -->
+  <!-- I2C_SCL (y=165) -->
+  <line class="wire" x1="430" y1="165" x2="682" y2="165"/>
+  <text class="net" x="454" y="158">I2C_SCL</text>
+  <rect class="tag-bg" x="536" y="143" width="122" height="17"/>
+  <text class="tag-txt" x="597" y="155" text-anchor="middle">MCU internal ~40 kΩ PU</text>
+
+  <!-- I2C_SDA (y=215) -->
+  <line class="wire" x1="430" y1="215" x2="682" y2="215"/>
+  <text class="net" x="454" y="208">I2C_SDA</text>
+  <rect class="tag-bg" x="536" y="193" width="122" height="17"/>
+  <text class="tag-txt" x="597" y="205" text-anchor="middle">MCU internal ~40 kΩ PU</text>
+
+  <!-- RTC_INT (y=265) -->
+  <line class="wire" x1="430" y1="265" x2="682" y2="265"/>
+  <text class="net" x="454" y="258">RTC_INT</text>
+  <rect class="tag-bg" x="536" y="243" width="122" height="17"/>
+  <text class="tag-txt" x="597" y="255" text-anchor="middle">MCU internal ~40 kΩ PU</text>
+
+  <!-- RTC_32K (y=315) -->
+  <line class="wire" x1="430" y1="315" x2="682" y2="315"/>
+  <text class="net" x="454" y="308">RTC_32K</text>
+  <rect class="tag-bg" x="536" y="293" width="122" height="17"/>
+  <text class="tag-txt" x="597" y="305" text-anchor="middle">32.768 kHz ±2.5 ppm</text>
+
+  <!-- ==================== U2: RV-3032-C7 BLOCK ==================== -->
+  <rect class="ic-box" x="250" y="128" width="180" height="214"/>
+  <text class="ic-ref" x="340" y="150" text-anchor="middle">U2</text>
+  <text class="ic-part" x="340" y="362" text-anchor="middle">RV-3032-C7 (SON-8)</text>
+
+  <!-- U2 Left Pin Labels -->
+  <text class="pin-num" x="239" y="160" text-anchor="end">6</text>
+  <text class="pin-name" x="258" y="169">VDD</text>
+
+  <text class="pin-num" x="239" y="210" text-anchor="end">1</text>
+  <text class="pin-name" x="258" y="219">VBACKUP</text>
+
+  <text class="pin-num" x="239" y="260" text-anchor="end">4</text>
+  <text class="pin-name" x="258" y="269">EVI</text>
+
+  <text class="pin-num" x="239" y="310" text-anchor="end">5</text>
+  <text class="pin-name" x="258" y="319">VSS</text>
+
+  <!-- U2 Right Pin Labels -->
+  <text class="pin-num" x="437" y="160">8</text>
+  <text class="pin-name" x="422" y="169" text-anchor="end">SCL</text>
+
+  <text class="pin-num" x="437" y="210">2</text>
+  <text class="pin-name" x="422" y="219" text-anchor="end">SDA</text>
+
+  <text class="pin-num" x="437" y="260">3</text>
+  <text class="pin-name" x="422" y="269" text-anchor="end">~INT</text>
+
+  <text class="pin-num" x="437" y="310">7</text>
+  <text class="pin-name" x="422" y="319" text-anchor="end">CLKOUT</text>
+
+  <!-- ==================== U1: STM32U595RJT6Q (PARTIAL BLOCK) ==================== -->
+  <rect class="ic-mcu" x="682" y="128" width="206" height="214"/>
+  <text class="ic-ref" x="785" y="150" text-anchor="middle">U1 (Partial)</text>
+  <text class="ic-part" x="785" y="362" text-anchor="middle">STM32U595RJT6Q (LQFP64)</text>
+
+  <!-- U1 Pin Labels -->
+  <text class="pin-mcu" x="674" y="160" text-anchor="end">58</text>
+  <text class="pin-name" x="690" y="169">PB6 (I2C1_SCL)</text>
+
+  <text class="pin-mcu" x="674" y="210" text-anchor="end">59</text>
+  <text class="pin-name" x="690" y="219">PB7 (I2C1_SDA)</text>
+
+  <text class="pin-mcu" x="674" y="260" text-anchor="end">2</text>
+  <text class="pin-name" x="690" y="269">PC13 (WKUP2)</text>
+
+  <text class="pin-mcu" x="674" y="310" text-anchor="end">3</text>
+  <text class="pin-name" x="690" y="319">PC14 (OSC32_IN)</text>
+
+  <!-- ==================== FOOTER NOTES ==================== -->
+  <rect x="28" y="382" width="864" height="54" rx="4" fill="#F3F4F6" stroke="#D0D7DE" stroke-width="1"/>
+  <text class="note" x="42" y="402"><tspan font-weight="700">Hardware:</tspan> Only 1 external passive (C21, 100 nF). VBACKUP (pin 1) ties directly to GND (keep RV-3032 PMU defaults: BSM=00, TCE=0).</text>
+  <text class="note" x="42" y="422"><tspan font-weight="700">Firmware:</tspan> Enable STM32 internal pull-ups on PB6/PB7 (I2C1 ≤ 100 kHz) and PC13; set LSE to external digital clock bypass on PC14 (PC15 Hi-Z).</text>
+</svg>
