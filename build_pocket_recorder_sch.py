@@ -325,7 +325,7 @@ def register_all_symbols():
         half_w_u=4,
     )
     register_box_symbol(
-        "MEM2075-00-140-01-A", "J",
+        "MEM2090-00-145-00-A", "J",
         left_pins=[
             ("4", "VDD", "power_in"), ("7", "DAT0", "bidirectional"), ("8", "DAT1", "bidirectional"),
             ("1", "DAT2", "bidirectional"), ("2", "CD/DAT3", "bidirectional"),
@@ -335,6 +335,7 @@ def register_all_symbols():
         right_pins=[
             ("SH1", "SHIELD1", "passive"), ("SH2", "SHIELD2", "passive"),
             ("SH3", "SHIELD3", "passive"), ("SH4", "SHIELD4", "passive"),
+            ("SH5", "SHIELD5", "passive"), ("SH6", "SHIELD6", "passive"),
         ],
         half_w_u=4,
     )
@@ -642,12 +643,12 @@ def build_schematic():
     place_part("C_0603", "C23", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 182, 147, {"1": "+3V3_SW", "2": "GND"}, stub_u=1)
 
     place_part(
-        "MEM2075-00-140-01-A", "J1", "MEM2075-00-140-01-A",
-        "Connector_Card:microSD_HC_GCT_MEM2075-00-140-01-A", "MEM2075-00-140-01-A", 210, 118,
+        "MEM2090-00-145-00-A", "J1", "MEM2090-00-145-00-A",
+        "Connector_Card:microSD_HC_GCT_MEM2090-00-145-00-A", "MEM2090-00-145-00-A", 210, 118,
         {
             "1": "SD_D2_3V", "2": "SD_D3_3V", "3": "SD_CMD_3V", "4": "+3V3_SW",
             "5": "SD_CLK_3V", "6": "GND", "7": "SD_D0_3V", "8": "SD_D1_3V",
-            "SH1": "GND", "SH2": "GND", "SH3": "GND", "SH4": "GND",
+            "SH1": "GND", "SH2": "GND", "SH3": "GND", "SH4": "GND", "SH5": "GND", "SH6": "GND",
         },
         stub_u=1,
     )

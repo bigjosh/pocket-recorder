@@ -287,7 +287,7 @@
   <text class="b-title" x="1356" y="424.5">J1: GCT MEM2075</text>
   <rect x="1522.2" y="410.5" width="24.8" height="18" rx="9" fill="rgba(255,255,255,0.22)"/>
   <text class="b-badge" x="1534.6" y="423.0" text-anchor="middle">SD</text>
-  <text class="b-sub" x="1356" y="451">1.40 mm Push-Push microSD</text>
+  <text class="b-sub" x="1356" y="451">1.45 mm Push-Push microSD</text>
   <text class="b-txt" x="1356" y="468">Right-edge eject (flush locked)</text>
   <text class="b-txt" x="1356" y="483.5">4-Bit High-Speed SDMMC</text>
   <text class="b-txt" x="1356" y="499.0">Powered by +3V3_SW</text>

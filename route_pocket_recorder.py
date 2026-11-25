@@ -199,6 +199,7 @@ class BoardRouter:
         self._build_via_edge_mask(margin=0.62)
 
         self.via_hard_forbidden = np.copy(self.via_edge_forbidden)
+        self.bcu_keepout = np.zeros((NX, NY), dtype=bool)
         self.via_fmask_forbidden = np.zeros((NX, NY), dtype=bool)
         self.via_fmask_penalty = np.zeros((NX, NY), dtype=np.float32)
         self._build_via_static_masks()
@@ -257,13 +258,23 @@ class BoardRouter:
         # 1. MK1 Ø6.0 mm acoustic vent keepout
         self.via_hard_forbidden |= ((XX - MIC_X) ** 2 + (YY - MIC_Y) ** 2) <= VENT_VIA_KEEP_R ** 2
 
-        # 1b. GCT MEM2075 B.Cu contact keep-out area (no exposed vias under card spring contacts)
+        # 1b. GCT MEM2090 B.Cu Solder Keep Out Areas (center 9.20x8.16 + upper-side 0.40x2.40 bar)
+        # Keep BOTH vias AND B.Cu copper traces out; In2.Cu remains completely open underneath!
         if ("J1", "1") in self.pad_by_ref_num:
-            j1_ko_m = VIA_R + 0.15
-            self.via_hard_forbidden |= (
-                (XX >= 15.60 - j1_ko_m) & (XX <= 19.65 + j1_ko_m)
-                & (YY >= 22.575 - j1_ko_m) & (YY <= 32.775 + j1_ko_m)
-            )
+            j1_ko_v = VIA_R + 0.15
+            j1_ko_b = 0.22
+            for kx1, ky1, kx2, ky2 in [
+                (19.30 - 2.675, 30.10 - 5.550, 19.30 + 5.485, 30.10 + 3.650),
+                (19.30 - 4.175, 30.10 - 7.470, 19.30 - 1.775, 30.10 - 7.070),
+            ]:
+                self.via_hard_forbidden |= (
+                    (XX >= kx1 - j1_ko_v) & (XX <= kx2 + j1_ko_v)
+                    & (YY >= ky1 - j1_ko_v) & (YY <= ky2 + j1_ko_v)
+                )
+                self.bcu_keepout |= (
+                    (XX >= kx1 - j1_ko_b) & (XX <= kx2 + j1_ko_b)
+                    & (YY >= ky1 - j1_ko_b) & (YY <= ky2 + j1_ko_b)
+                )
 
         # 1c. Keep LED diffuser zone in front of D2 (APFA3010) & H_LED free of vias
         self.via_hard_forbidden |= (
@@ -530,7 +541,7 @@ class BoardRouter:
         hb, hi = w_bcu / 2.0, w_in2 / 2.0
 
         hard = np.zeros((2, NX, NY), dtype=bool)
-        hard[0] |= self.edge_forbidden
+        hard[0] |= self.edge_forbidden | self.bcu_keepout
         hard[1] |= self.edge_forbidden
         via_hard = np.copy(self.via_hard_forbidden)
         # Hard-forbid NON-GND vias from touching F.Mask thumbprint gold ridges (zero front solder_mask_bridge!).

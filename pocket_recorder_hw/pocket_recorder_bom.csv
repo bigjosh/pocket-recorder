@@ -8,7 +8,7 @@ U5,1,AP2112K-3.3TRG1,Diodes Inc.,SOT-23-5,Switched 3.3V 600mA LDO (microSD + VDD
 U7,1,TXS02612RTWR,Texas Instruments,WQFN-24,4-Bit SDMMC Level Translator (Ioff),https://www.digikey.com/en/products/detail/texas-instruments/TXS02612RTWR/1965237
 D1,1,USBLC6-2SC6Y,STMicroelectronics,SOT-23-6,USB 2.0 HS ESD Protection,https://www.digikey.com/en/products/detail/stmicroelectronics/USBLC6-2SC6Y/2819177
 D2,1,APFA3010SEEZGKQBKC,Kingbright,SMD 3.0x1.5x1.0mm R/A,"Right-Angle Side-Emitting RGB LED (Common Anode, 1.0mm H)",https://www.digikey.com/en/products/result?keywords=APFA3010SEEZGKQBKC
-J1,1,MEM2075-00-140-01-A,GCT,SMT 1.40mm H,Ultra-Slim 1.40mm Push-Push microSD Socket (DigiKey 2073-MEM2075-00-140-01-ACT-ND),https://www.digikey.com/en/products/result?keywords=MEM2075-00-140-01-A
+J1,1,MEM2090-00-145-00-A,GCT,SMT 1.45mm H (No Pegs),"Ultra-Slim 1.45mm Push-Push microSD Socket (No Locating Pegs, DigiKey/Mouser)",https://www.digikey.com/en/products/result?keywords=MEM2090-00-145-00-A
 Y1,1,CX3225SB16000D0FLJCC,Kyocera AVX,SMD 3225,16MHz +/-10ppm 8pF HSE Crystal,https://www.digikey.com/en/products/detail/kyocera-avx/CX3225SB16000D0FLJCC/6123301
 "L1,L2",2,DFE201610E-2R2M=P2,Murata,2016 1.0mm H,2.2uH Shielded Inductor,https://www.digikey.com/en/products/detail/murata-electronics/DFE201610E-2R2M-P2/7430537
 "R1,R2",2,RC0603FR-071KL,Yageo,0603,1k 1% (LED G/B),https://www.digikey.com/en/products/detail/yageo/RC0603FR-071KL/726843

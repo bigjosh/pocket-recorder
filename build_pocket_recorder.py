@@ -262,7 +262,7 @@ MPN_MAP = {
     "U7": "TXS02612RTWR",
     "D1": "USBLC6-2SC6Y",
     "D2": "APFA3010SEEZGKQBKC",
-    "J1": "MEM2075-00-140-01-A",
+    "J1": "MEM2090-00-145-00-A",
     "Y1": "CX3225SB16000D0FLJCC",
     "L1": "DFE201610E-2R2M=P2",
     "L2": "DFE201610E-2R2M=P2",
@@ -331,7 +331,7 @@ def model_block_for_ref(ref):
         "U7":  ("Package_DFN_QFN.3dshapes/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "D1":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-6.step", (0, 0, 0), (1, 1, 1), (0, 0, 90)),
         "D2":  ("${KIPRJMOD}/3dmodels/LED_Kingbright_APFA3010.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
-        "J1":  ("${KIPRJMOD}/3dmodels/microSD_GCT_MEM2075.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
+        "J1":  ("${KIPRJMOD}/3dmodels/microSD_GCT_MEM2090.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "MK1": ("Sensor_Audio.3dshapes/InvenSense_ICS-43434-6_3.5x2.65mm.step", (-0.71, 0, 0), (1, 1, 1), (0, 0, -90)),
         "Y1":  ("Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "L1":  ("Inductor_SMD.3dshapes/L_Murata_DFE201610P.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
@@ -618,46 +618,53 @@ def fp_led_hole(ref, x, y):
     )
 
 
-def fp_gct_mem2075(ref, val, x, y, rot, pnets):
+def fp_gct_mem2090(ref, val, x, y, rot, pnets):
     """
-    GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD socket (15.05 x 14.50 mm body),
-    exact official GCT datasheet (Rev B1) land pattern on B.Cu, rotated 90 deg so the card slot
-    opens toward +X (right PCB edge x=30.0 mm):
-      - Rigid B.Cu map from datasheet (u right, v down): x_local = v - 7.70, y_local = u - 8.075 (det = -1)
-      - 9 signal pads at x_local = -7.70 (1.40 x 0.62 mm, 1.10 mm pitch): CD, 8..1 from -Y to +Y
-      - 4 shield GND pads (2.40 x 1.10 mm) at x_local = -5.70/+3.30, y_local = +/-8.075
-      - 2 locating post NPTH holes (Ø0.95 mm) at x_local = +3.72, y_local = -3.875 / +2.925
-      - Front shell edge at x_local = +7.70 -> locked card (+2.5 mm) flush at x=30.00 mm when origin x=19.80
+    GCT MEM2090-00-145-00-A ultra-slim 1.45 mm push-push microSD socket (14.94 x 14.95 mm body),
+    ZERO locating pegs (zero through-holes on front outward face!).
+    Exact official GCT Rev A Page 2 Recommended PCB Layout ("As viewed from component side")
+    placed on B.Cu, rotated 90 deg CW so card entry slot opens toward +X (right PCB edge x=30.0 mm):
+      - Component-side datum: u in [0.00..15.44] (left->right), v in [0.00..13.95] (card-entry->back)
+      - Proper B.Cu rotation (+1 chirality): x_local = 6.975 - v, y_local = u - 7.720; pad (du, dv) -> (dv, du)
+      - 8 signal pads (8..1 from -Y to +Y, 1.10 mm pitch, 1.24 x 0.80 mm) at x_local = +6.355 (card-entry side)
+      - 1 CD switch pad (1.25 x 1.15 mm) at (+3.725, -6.745)
+      - 6 GND shield anchor pads (SH1..SH6) around perimeter
+      - Front shell lip at x_local = +7.975 -> locked card (+2.70 mm) sits flush at x=29.975 mm when origin x=19.30
     """
     pads = []
-    # 9 signal pads (CD, 8, 7, 6, 5, 4, 3, 2, 1) along x_local = -7.70
-    sig_names = ["CD", "8", "7", "6", "5", "4", "3", "2", "1"]
-    for idx, pname in enumerate(sig_names):
-        py = -6.695 + idx * 1.10
-        net = pnets.get(pname) or (pnets.get(int(pname)) if pname.isdigit() else "")
-        pads.append(smd_pad(pname, -7.70, py, 1.40, 0.62, net, "B", rot=rot))
-    # 4 shield anchor pads
-    for sh_name, sx, sy in [
-        ("SH1", -5.70, -8.075),
-        ("SH2",  3.30, -8.075),
-        ("SH3", -5.70,  8.075),
-        ("SH4",  3.30,  8.075),
+    # 8 signal pads (P1..P8: u = 10.62 - (k-1)*1.10, v_ctr = 0.62, du=0.80, dv=1.24)
+    for k in range(1, 9):
+        u_c = 10.620 - (k - 1) * 1.100
+        v_c = 0.620
+        px = 6.975 - v_c
+        py = u_c - 7.720
+        net = pnets.get(str(k)) or pnets.get(k, "")
+        pads.append(smd_pad(str(k), px, py, 1.24, 0.80, net, "B", rot=rot))
+
+    # Card Detect switch pad (u in [0.40..1.55] ctr 0.975, v_ctr = 3.250, du=1.15, dv=1.25)
+    pads.append(smd_pad("CD", 6.975 - 3.250, 0.975 - 7.720, 1.25, 1.15, pnets.get("CD", ""), "B", rot=rot))
+
+    # 6 GND shield anchor pads (SH1..SH6) from official Rev A Page 2 drawing
+    # (name, u_ctr, v_ctr, du, dv) -> x_local = 6.975 - v_ctr, y_local = u_ctr - 7.720, size = (dv, du)
+    for sh_name, u_c, v_c, du, dv in [
+        ("SH1",  0.575,  1.100, 1.15, 2.20),  # Lower-left front GND
+        ("SH2",  0.975, 12.250, 1.15, 1.20),  # Upper-left side GND
+        ("SH3",  2.780, 13.375, 1.50, 1.15),  # Top-left back GND
+        ("SH4", 10.560, 13.375, 1.50, 1.15),  # Top-middle back GND
+        ("SH5", 14.865, 12.580, 1.15, 2.20),  # Top-right side GND
+        ("SH6", 14.865,  1.250, 1.15, 2.50),  # Lower-right front GND
     ]:
-        pads.append(smd_pad(sh_name, sx, sy, 2.40, 1.10, "GND", "B", rot=rot))
-    # 2 locating post NPTH holes (Ø0.95 mm)
-    for hx, hy in [(3.72, -3.875), (3.72, 2.925)]:
-        pads.append(
-            f'    (pad "" np_thru_hole circle (at {hx:.3f} {hy:.3f}) (size 0.95 0.95) (drill 0.95) '
-            f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))'
-        )
+        pads.append(smd_pad(sh_name, 6.975 - v_c, u_c - 7.720, dv, du, "GND", "B", rot=rot))
+
     extras = "\n".join([
-        f'    (fp_rect (start -8.65 -8.85) (end 8.00 8.85) (stroke (width 0.10) (type solid)) (layer "B.CrtYd") (uuid "{uid()}"))',
-        f'    (fp_rect (start -6.90 -7.525) (end 7.70 7.525) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
-        # GCT datasheet B.Cu contact keep-out region (10.20 x 4.05 mm): no exposed copper/vias on B.Cu
-        f'    (fp_rect (start -4.20 -7.525) (end -0.15 2.675) (stroke (width 0.10) (type dash)) (layer "Dwgs.User") (uuid "{uid()}"))',
+        f'    (fp_rect (start -7.25 -8.00) (end 8.20 8.00) (stroke (width 0.10) (type solid)) (layer "B.CrtYd") (uuid "{uid()}"))',
+        f'    (fp_rect (start -6.975 -7.470) (end 7.975 7.470) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
+        # GCT MEM2090 datasheet B.Cu Solder Keep Out Areas (center 9.20x8.16 + left bar 0.40x2.40)
+        f'    (fp_rect (start -2.675 -5.550) (end 5.485 3.650) (stroke (width 0.10) (type dash)) (layer "Dwgs.User") (uuid "{uid()}"))',
+        f'    (fp_rect (start -4.175 -7.470) (end -1.775 -7.070) (stroke (width 0.10) (type dash)) (layer "Dwgs.User") (uuid "{uid()}"))',
     ])
     return fp_wrapper(
-        "Connector_Card:microSD_HC_GCT_MEM2075-00-140-01-A", ref, val, x, y, rot, "B.Cu",
+        "Connector_Card:microSD_HC_GCT_MEM2090-00-145-00-A", ref, val, x, y, rot, "B.Cu",
         "\n".join(pads), extras, ref_xy=(0.0, 0.0), hide_ref=False,
     )
 
@@ -823,11 +830,11 @@ def build_pcb(extra_routing=""):
     fps.append(fp_sot23_5("U5", "AP2112K-3.3TRG1", 4.2, 35.6, 0, {
         1: "VSYS", 2: "GND", 3: "SD_PWR_EN", 5: "+3V3_SW"
     }))
-    # J1 at (19.80, 30.10) rot=0: GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD
-    # Rotated 90 deg in footprint so card ejects off right edge (x=30.0 mm):
-    #   - Body [12.90..27.50, 22.575..37.625], outer pads [11.40..24.30, 21.475..38.725] inside [1..29, 1..47]
-    #   - Locked microSD (+2.5 mm past front shell edge 27.50) ends flush at x=30.00 mm; unlocks to x=33.1 mm
-    fps.append(fp_gct_mem2075("J1", "MEM2075-00-140-01-A", 19.80, 30.10, 0, {
+    # J1 at (19.30, 30.10) rot=0: GCT MEM2090-00-145-00-A ultra-slim 1.45 mm push-push microSD (NO locating pegs!)
+    # Rotated 90 deg in footprint so card ejects off right edge (x=30.0 mm), zero holes through outward front face:
+    #   - Body [12.325..27.275, 22.630..37.570], pads [12.325..26.275, 22.380..37.820] inside [1..29, 1..47]
+    #   - Locked microSD (+2.70 mm past front shell lip 27.275) sits flush at x=29.975 mm; unlocks to x=33.48 mm
+    fps.append(fp_gct_mem2090("J1", "MEM2090-00-145-00-A", 19.30, 30.10, 0, {
         1: "SD_D2_3V", 2: "SD_D3_3V", 3: "SD_CMD_3V", 4: "+3V3_SW",
         5: "SD_CLK_3V", 6: "GND", 7: "SD_D0_3V", 8: "SD_D1_3V",
     }))
@@ -985,7 +992,7 @@ BOM_ROWS = [
     ("U7", 1, "TXS02612RTWR", "Texas Instruments", "WQFN-24", "4-Bit SDMMC Level Translator (Ioff)", "https://www.digikey.com/en/products/detail/texas-instruments/TXS02612RTWR/1965237"),
     ("D1", 1, "USBLC6-2SC6Y", "STMicroelectronics", "SOT-23-6", "USB 2.0 HS ESD Protection", "https://www.digikey.com/en/products/detail/stmicroelectronics/USBLC6-2SC6Y/2819177"),
     ("D2", 1, "APFA3010SEEZGKQBKC", "Kingbright", "SMD 3.0x1.5x1.0mm R/A", "Right-Angle Side-Emitting RGB LED (Common Anode, 1.0mm H)", "https://www.digikey.com/en/products/result?keywords=APFA3010SEEZGKQBKC"),
-    ("J1", 1, "MEM2075-00-140-01-A", "GCT", "SMT 1.40mm H", "Ultra-Slim 1.40mm Push-Push microSD Socket (DigiKey 2073-MEM2075-00-140-01-ACT-ND)", "https://www.digikey.com/en/products/result?keywords=MEM2075-00-140-01-A"),
+    ("J1", 1, "MEM2090-00-145-00-A", "GCT", "SMT 1.45mm H (No Pegs)", "Ultra-Slim 1.45mm Push-Push microSD Socket (No Locating Pegs, DigiKey/Mouser)", "https://www.digikey.com/en/products/result?keywords=MEM2090-00-145-00-A"),
     ("Y1", 1, "CX3225SB16000D0FLJCC", "Kyocera AVX", "SMD 3225", "16MHz +/-10ppm 8pF HSE Crystal", "https://www.digikey.com/en/products/detail/kyocera-avx/CX3225SB16000D0FLJCC/6123301"),
     ("L1,L2", 2, "DFE201610E-2R2M=P2", "Murata", "2016 1.0mm H", "2.2uH Shielded Inductor", "https://www.digikey.com/en/products/detail/murata-electronics/DFE201610E-2R2M-P2/7430537"),
     ("R1,R2", 2, "RC0603FR-071KL", "Yageo", "0603", "1k 1% (LED G/B)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-071KL/726843"),
@@ -1029,11 +1036,12 @@ rm -f pocket_recorder_pcbway_gerbers.zip
 echo "Done -> pocket_recorder_hw/pocket_recorder_pcbway_gerbers.zip"
 """
 
-def write_gct_mem2075_wrl(out_path):
+def write_gct_mem2090_wrl(out_path):
     """
     Generate a dimensionally exact VRML 2.0 3D model (KiCad units: 1 unit = 2.54 mm)
-    for the GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD socket
-    (15.05 x 14.50 x 1.40 mm), pre-oriented on B.Cu so the card slot opens toward +X.
+    for the GCT MEM2090-00-145-00-A ultra-slim 1.45 mm push-push microSD socket
+    (14.94 x 14.95 x 1.45 mm, ZERO locating pegs), pre-oriented on B.Cu so the
+    card slot and front-edge 8 signal pins sit on the +X side.
     """
     S = 1.0 / 2.54
 
@@ -1044,54 +1052,55 @@ def write_gct_mem2075_wrl(out_path):
             f"geometry Box {{ size {sx*S:.5f} {sy*S:.5f} {sz*S:.5f} }} }} ] }}\n"
         )
 
-    def cyl_z(cx, cy, cz, r, length, mat):
-        return (
-            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} rotation 1 0 0 1.5707963 children [ "
-            f"Shape {{ appearance Appearance {{ material {mat} }} "
-            f"geometry Cylinder {{ radius {r*S:.5f} height {length*S:.5f} }} }} ] }}\n"
-        )
-
     mat_plastic = "DEF Plastic Material { diffuseColor 0.14 0.14 0.15 specularColor 0.25 0.25 0.25 shininess 0.35 }"
     mat_steel   = "DEF Steel Material { diffuseColor 0.74 0.76 0.78 specularColor 0.90 0.92 0.94 shininess 0.78 }"
     mat_steel_d = "DEF SteelDark Material { diffuseColor 0.50 0.52 0.55 specularColor 0.70 0.72 0.75 shininess 0.60 }"
+    mat_tin     = "DEF Tin Material { diffuseColor 0.80 0.81 0.84 specularColor 0.94 0.94 0.96 shininess 0.85 }"
     mat_gold    = "DEF Gold Material { diffuseColor 0.85 0.68 0.22 specularColor 0.95 0.85 0.45 shininess 0.85 }"
 
-    parts = ["#VRML V2.0 utf8\n# GCT MEM2075-00-140-01-A Ultra-Slim 1.40 mm Push-Push microSD Socket (15.05 x 14.50 x 1.40 mm)\n"]
-    # 1. Black LCP plastic base housing (x in [-6.90..+7.55], y in [-7.45..+7.45], z=0.05..0.55 mm)
-    parts.append(box(-5.30,  0.00, 0.38,  3.20, 14.80, 0.66, mat_plastic))
-    parts.append(box( 0.40, -6.95, 0.38, 14.40,  1.00, 0.66, "USE Plastic"))
-    parts.append(box( 0.40,  6.55, 0.45, 14.40,  1.80, 0.80, "USE Plastic"))  # push-push cam rail (+Y side)
-    parts.append(box( 1.20, -0.50, 0.14, 12.60, 12.20, 0.18, "USE Plastic"))
+    parts = ["#VRML V2.0 utf8\n# GCT MEM2090-00-145-00-A Ultra-Slim 1.45 mm Push-Push microSD Socket (14.94 x 14.95 x 1.45 mm, No Pegs)\n"]
+    # 1. Black LCP plastic base housing & push-push cam rail (no locating pegs)
+    parts.append(box( 4.80, -0.95, 0.36,  2.80, 12.60, 0.62, mat_plastic))
+    parts.append(box(-0.30, -6.70, 0.38, 13.00,  1.20, 0.68, "USE Plastic"))
+    parts.append(box(-0.20,  6.10, 0.48, 13.40,  2.40, 0.84, "USE Plastic"))  # push-push cam rail (+Y side)
+    parts.append(box( 0.00, -0.50, 0.12, 11.40, 11.00, 0.16, "USE Plastic"))
 
-    # 2. 9 gold-plated SMD contact tails along x=-7.65 (CD, P8..P1)
-    for i in range(9):
-        py = -6.695 + i * 1.10
-        m = mat_gold if i == 0 else "USE Gold"
-        parts.append(box(-7.55, py, 0.12, 1.25, 0.36, 0.20, m))
-        parts.append(box(-6.00, py, 0.52, 2.20, 0.30, 0.14, "USE Gold"))
+    # 2. 8 front-edge tinned SMD signal contact tails along x=+6.355 (P1..P8) + internal gold contact springs
+    for k in range(1, 9):
+        py = (10.620 - (k - 1) * 1.100) - 7.720
+        mt = mat_tin if k == 1 else "USE Tin"
+        mg = mat_gold if k == 1 else "USE Gold"
+        parts.append(box(6.355, py, 0.11, 1.10, 0.42, 0.18, mt))
+        parts.append(box(4.600, py, 0.44, 2.20, 0.32, 0.14, mg))
 
-    # 3. 4 stainless-steel SMD shield anchor tabs (SH1..SH4)
-    for idx, (sx, sy) in enumerate([(-5.70, -8.075), (3.30, -8.075), (-5.70, 8.075), (3.30, 8.075)]):
+    # 3. Card Detect switch tab at (+3.725, -6.745)
+    parts.append(box(3.725, -6.745, 0.12, 1.10, 0.95, 0.22, "USE Tin"))
+
+    # 4. 6 gold-flashed stainless SMD shield anchor tabs (SH1..SH6)
+    for idx, (u_c, v_c, du, dv) in enumerate([
+        ( 0.575,  1.100, 1.15, 2.20),
+        ( 0.975, 12.250, 1.15, 1.20),
+        ( 2.780, 13.375, 1.50, 1.15),
+        (10.560, 13.375, 1.50, 1.15),
+        (14.865, 12.580, 1.15, 2.20),
+        (14.865,  1.250, 1.15, 2.50),
+    ]):
         m = mat_steel if idx == 0 else "USE Steel"
-        parts.append(box(sx, sy, 0.12, 2.20, 1.00, 0.24, m))
+        parts.append(box(6.975 - v_c, u_c - 7.720, 0.12, dv * 0.90, du * 0.88, 0.24, m))
 
-    # 4. 2 plastic locating bosses projecting slightly into the Ø0.95 mm NPTH holes
-    parts.append(cyl_z(3.72, -3.875, -0.25, 0.42, 0.60, "USE Plastic"))
-    parts.append(cyl_z(3.72,  2.925, -0.25, 0.42, 0.60, "USE Plastic"))
-
-    # 5. Ultra-slim brushed stainless-steel push-push top cover (z up to 1.40 mm, card slot open at +X = +7.70)
-    parts.append(box( 0.40, -7.42, 0.72, 14.60,  0.22, 1.32, "USE Steel"))  # -Y sidewall
-    parts.append(box( 0.40,  7.42, 0.72, 14.60,  0.22, 1.32, "USE Steel"))  # +Y sidewall
-    parts.append(box(-6.80,  0.00, 0.72,  0.22, 14.85, 1.32, "USE Steel"))  # -X backwall
-    # Top cover plates with realistic stamped windows (z = 1.20..1.40 mm)
-    parts.append(box(-4.80,  0.00, 1.30,  4.20, 15.05, 0.20, "USE Steel"))
-    parts.append(box( 5.05,  0.00, 1.30,  5.30, 15.05, 0.20, "USE Steel"))
-    parts.append(box( 0.40, -5.45, 1.30,  6.40,  4.15, 0.20, "USE Steel"))
-    parts.append(box( 0.40,  4.85, 1.30,  6.40,  5.35, 0.20, "USE Steel"))
-    parts.append(box( 0.40, -0.60, 1.30,  2.20,  6.00, 0.20, "USE Steel"))
-    # Push-push ejector spring mechanism detail & card-slot bevel lip at +X = +7.70
-    parts.append(box( 1.80,  6.05, 1.41,  4.20,  1.20, 0.04, mat_steel_d))
-    parts.append(box( 7.55,  0.00, 1.34,  0.30, 13.60, 0.12, "USE SteelDark"))
+    # 5. Ultra-slim brushed stainless-steel push-push top cover (z up to 1.45 mm, card slot open at +X = +7.975)
+    parts.append(box( 0.20, -7.35, 0.74, 14.30,  0.22, 1.38, "USE Steel"))  # -Y sidewall
+    parts.append(box( 0.30,  7.35, 0.74, 14.50,  0.22, 1.38, "USE Steel"))  # +Y sidewall
+    parts.append(box(-6.85,  0.00, 0.74,  0.22, 14.70, 1.38, "USE Steel"))  # -X backwall
+    # Top cover plates with realistic MEM2090 stamped windows (z = 1.25..1.45 mm)
+    parts.append(box(-4.60,  0.00, 1.35,  4.60, 14.90, 0.20, "USE Steel"))
+    parts.append(box( 5.20,  0.00, 1.35,  4.80, 14.90, 0.20, "USE Steel"))
+    parts.append(box( 0.30, -5.60, 1.35,  5.60,  3.70, 0.20, "USE Steel"))
+    parts.append(box( 0.30,  5.00, 1.35,  5.60,  4.90, 0.20, "USE Steel"))
+    parts.append(box( 0.20, -0.60, 1.35,  1.80,  6.40, 0.20, "USE Steel"))
+    # Push-push ejector guide & beveled card mouth lip at +X = +7.75
+    parts.append(box( 1.20,  5.95, 1.46,  4.60,  1.30, 0.04, mat_steel_d))
+    parts.append(box( 7.60,  0.00, 1.39,  0.35, 13.60, 0.12, "USE SteelDark"))
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1102,7 +1111,7 @@ def write_apfa3010_wrl(out_path):
     """
     Generate a dimensionally exact VRML 2.0 3D model (KiCad units: 1 unit = 2.54 mm)
     for Kingbright APFA3010SEEZGKQBKC right-angle side-emitting RGB LED (3.00 x 1.50 x 1.00 mm).
-    In B.Cu local coordinates (rot=0), the semicircular clear emitting dome faces +Y (y=+0.25..+1.25).
+    Uses explicit IndexedFaceSet for the semicircular clear lens so KiCad raytracing renders it cleanly.
     """
     S = 1.0 / 2.54
 
@@ -1113,30 +1122,49 @@ def write_apfa3010_wrl(out_path):
             f"geometry Box {{ size {sx*S:.5f} {sy*S:.5f} {sz*S:.5f} }} }} ] }}\n"
         )
 
-    def cyl_z(cx, cy, cz, r, length, mat):
-        return (
-            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} rotation 1 0 0 1.5707963 children [ "
-            f"Shape {{ appearance Appearance {{ material {mat} }} "
-            f"geometry Cylinder {{ radius {r*S:.5f} height {length*S:.5f} }} }} ] }}\n"
-        )
+    N = 20
+    r = 0.98 * S
+    y0 = 0.24 * S
+    z0 = 0.04 * S
+    z1 = 0.96 * S
+    pts = []
+    for i in range(N + 1):
+        ang = math.pi * i / N
+        pts.append((r * math.cos(ang), y0 + r * math.sin(ang), z0))
+    for i in range(N + 1):
+        ang = math.pi * i / N
+        pts.append((r * math.cos(ang), y0 + r * math.sin(ang), z1))
+    b_ctr = len(pts); pts.append((0.0, y0, z0))
+    t_ctr = len(pts); pts.append((0.0, y0, z1))
+    faces = []
+    for i in range(N):
+        faces.append(f"{i} {i+1} {(N+1)+i+1} {(N+1)+i} -1")
+    faces.append(f"{N} 0 {N+1} {2*N+1} -1")
+    for i in range(N):
+        faces.append(f"{b_ctr} {i+1} {i} -1")
+    for i in range(N):
+        faces.append(f"{t_ctr} {(N+1)+i} {(N+1)+i+1} -1")
+    pt_str = ", ".join(f"{px:.5f} {py:.5f} {pz:.5f}" for px, py, pz in pts)
+    face_str = ", ".join(faces)
 
     mat_body  = "DEF Body Material { diffuseColor 0.90 0.89 0.85 specularColor 0.35 0.35 0.35 shininess 0.3 }"
     mat_tin   = "DEF Tin Material { diffuseColor 0.78 0.79 0.82 specularColor 0.92 0.92 0.95 shininess 0.8 }"
-    mat_lens  = "DEF Lens Material { diffuseColor 0.88 0.93 0.98 specularColor 1.0 1.0 1.0 shininess 0.9 transparency 0.52 }"
     mat_gold  = "DEF Gold Material { diffuseColor 0.88 0.70 0.22 specularColor 0.95 0.85 0.45 shininess 0.8 }"
 
     parts = ["#VRML V2.0 utf8\n# Kingbright APFA3010SEEZGKQBKC Right-Angle RGB LED (3.00 x 1.50 x 1.00 mm)\n"]
-    # 1. White BT/epoxy substrate backing bar (3.00 x 0.50 x 1.00 mm)
     parts.append(box(0.0, 0.0, 0.50, 2.96, 0.48, 0.98, mat_body))
-    # 2. Tinned solder terminal end-caps (Pin 1 @ -1.5, Pin 2 @ +1.5) & rear pads (Pin 3 @ +0.4, Pin 4 @ -0.4)
     parts.append(box(-1.38,  0.00, 0.45, 0.30, 0.52, 0.90, mat_tin))
     parts.append(box( 1.38,  0.00, 0.45, 0.30, 0.52, 0.90, "USE Tin"))
     parts.append(box( 0.40, -0.26, 0.20, 0.36, 0.14, 0.40, "USE Tin"))
     parts.append(box(-0.40, -0.26, 0.20, 0.36, 0.14, 0.40, "USE Tin"))
-    # 3. Internal gold die-cup & RGB emitter chips visible through lens
     parts.append(box( 0.00,  0.30, 0.50, 1.40, 0.12, 0.46, mat_gold))
-    # 4. Water-clear semicircular dome lens projecting toward +Y (y=+0.25..+1.25, radius 1.00 mm, height 0.92 mm)
-    parts.append(cyl_z(0.0, 0.25, 0.50, 0.98, 0.92, mat_lens))
+    parts.append(
+        "Shape {\n  appearance Appearance {\n    material DEF Lens Material {\n"
+        "      diffuseColor 0.94 0.90 0.76\n      specularColor 1.0 1.0 1.0\n"
+        "      emissiveColor 0.10 0.09 0.06\n      shininess 0.95\n      transparency 0.35\n    }\n  }\n"
+        f"  geometry IndexedFaceSet {{\n    solid FALSE\n    coord Coordinate {{ point [ {pt_str} ] }}\n"
+        f"    coordIndex [ {face_str} ]\n  }}\n}}\n"
+    )
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1146,7 +1174,7 @@ def write_apfa3010_wrl(out_path):
 if __name__ == "__main__":
     import sys, subprocess
     unrouted = "--unrouted" in sys.argv
-    write_gct_mem2075_wrl(os.path.join(OUT_DIR, "3dmodels", "microSD_GCT_MEM2075.wrl"))
+    write_gct_mem2090_wrl(os.path.join(OUT_DIR, "3dmodels", "microSD_GCT_MEM2090.wrl"))
     write_apfa3010_wrl(os.path.join(OUT_DIR, "3dmodels", "LED_Kingbright_APFA3010.wrl"))
     cache_path = os.path.join(OUT_DIR, "routing_cache.sexp")
     extra_routing = ""
