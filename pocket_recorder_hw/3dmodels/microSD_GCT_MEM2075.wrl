@@ -1,0 +1,40 @@
+#VRML V2.0 utf8
+# GCT MEM2075-00-140-01-A Ultra-Slim 1.40 mm Push-Push microSD Socket (15.05 x 14.50 x 1.40 mm)
+Transform { translation -2.08661 0.00000 0.14961 children [ Shape { appearance Appearance { material DEF Plastic Material { diffuseColor 0.14 0.14 0.15 specularColor 0.25 0.25 0.25 shininess 0.35 } } geometry Box { size 1.25984 5.82677 0.25984 } } ] }
+Transform { translation 0.15748 -2.73622 0.14961 children [ Shape { appearance Appearance { material USE Plastic } geometry Box { size 5.66929 0.39370 0.25984 } } ] }
+Transform { translation 0.15748 2.57874 0.17717 children [ Shape { appearance Appearance { material USE Plastic } geometry Box { size 5.66929 0.70866 0.31496 } } ] }
+Transform { translation 0.47244 -0.19685 0.05512 children [ Shape { appearance Appearance { material USE Plastic } geometry Box { size 4.96063 4.80315 0.07087 } } ] }
+Transform { translation -2.97244 -2.63583 0.04724 children [ Shape { appearance Appearance { material DEF Gold Material { diffuseColor 0.85 0.68 0.22 specularColor 0.95 0.85 0.45 shininess 0.85 } } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -2.63583 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -2.20276 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -2.20276 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -1.76969 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -1.76969 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -1.33661 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -1.33661 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -0.90354 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -0.90354 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -0.47047 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -0.47047 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 -0.03740 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 -0.03740 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 0.39567 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 0.39567 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.97244 0.82874 0.04724 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.49213 0.14173 0.07874 } } ] }
+Transform { translation -2.36220 0.82874 0.20472 children [ Shape { appearance Appearance { material USE Gold } geometry Box { size 0.86614 0.11811 0.05512 } } ] }
+Transform { translation -2.24409 -3.17913 0.04724 children [ Shape { appearance Appearance { material DEF Steel Material { diffuseColor 0.74 0.76 0.78 specularColor 0.90 0.92 0.94 shininess 0.78 } } geometry Box { size 0.86614 0.39370 0.09449 } } ] }
+Transform { translation 1.29921 -3.17913 0.04724 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 0.86614 0.39370 0.09449 } } ] }
+Transform { translation -2.24409 3.17913 0.04724 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 0.86614 0.39370 0.09449 } } ] }
+Transform { translation 1.29921 3.17913 0.04724 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 0.86614 0.39370 0.09449 } } ] }
+Transform { translation 1.46457 -1.52559 -0.09843 rotation 1 0 0 1.5707963 children [ Shape { appearance Appearance { material USE Plastic } geometry Cylinder { radius 0.16535 height 0.23622 } } ] }
+Transform { translation 1.46457 1.15157 -0.09843 rotation 1 0 0 1.5707963 children [ Shape { appearance Appearance { material USE Plastic } geometry Cylinder { radius 0.16535 height 0.23622 } } ] }
+Transform { translation 0.15748 -2.92126 0.28346 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 5.74803 0.08661 0.51969 } } ] }
+Transform { translation 0.15748 2.92126 0.28346 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 5.74803 0.08661 0.51969 } } ] }
+Transform { translation -2.67717 0.00000 0.28346 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 0.08661 5.84646 0.51969 } } ] }
+Transform { translation -1.88976 0.00000 0.51181 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 1.65354 5.92520 0.07874 } } ] }
+Transform { translation 1.98819 0.00000 0.51181 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 2.08661 5.92520 0.07874 } } ] }
+Transform { translation 0.15748 -2.14567 0.51181 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 2.51969 1.63386 0.07874 } } ] }
+Transform { translation 0.15748 1.90945 0.51181 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 2.51969 2.10630 0.07874 } } ] }
+Transform { translation 0.15748 -0.23622 0.51181 children [ Shape { appearance Appearance { material USE Steel } geometry Box { size 0.86614 2.36220 0.07874 } } ] }
+Transform { translation 0.70866 2.38189 0.55512 children [ Shape { appearance Appearance { material DEF SteelDark Material { diffuseColor 0.50 0.52 0.55 specularColor 0.70 0.72 0.75 shininess 0.60 } } geometry Box { size 1.65354 0.47244 0.01575 } } ] }
+Transform { translation 2.97244 0.00000 0.52756 children [ Shape { appearance Appearance { material USE SteelDark } geometry Box { size 0.11811 5.35433 0.04724 } } ] }

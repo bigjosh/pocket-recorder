@@ -257,6 +257,19 @@ class BoardRouter:
         # 1. MK1 Ø6.0 mm acoustic vent keepout
         self.via_hard_forbidden |= ((XX - MIC_X) ** 2 + (YY - MIC_Y) ** 2) <= VENT_VIA_KEEP_R ** 2
 
+        # 1b. GCT MEM2075 B.Cu contact keep-out area (no exposed vias under card spring contacts)
+        if ("J1", "1") in self.pad_by_ref_num:
+            j1_ko_m = VIA_R + 0.15
+            self.via_hard_forbidden |= (
+                (XX >= 15.60 - j1_ko_m) & (XX <= 19.65 + j1_ko_m)
+                & (YY >= 22.575 - j1_ko_m) & (YY <= 32.775 + j1_ko_m)
+            )
+
+        # 1c. Keep LED diffuser zone in front of D2 (APFA3010) & H_LED free of vias
+        self.via_hard_forbidden |= (
+            (XX >= 17.2) & (XX <= 20.3) & (YY >= 41.8) & (YY <= 45.0)
+        )
+
         # 2. All NPTH holes
         for p in self.pads:
             if p["is_npth"]:
@@ -408,15 +421,25 @@ class BoardRouter:
         self.add_locked_poly("HSE_OUT", "B.Cu", 0.16, [u1_6, (4.90, u1_6[1]), (3.80, 14.60), y1_3])
         self.add_locked_poly("HSE_OUT", "B.Cu", 0.16, [y1_3, (3.80, 13.55), (3.00, 13.55), (2.20, 12.75), c29_1])
 
-        # 6. MK1 acoustic-vent-safe B.Cu fanouts (orthogonal GND ties clear of MK1.1 +1V8!)
-        self.add_locked_poly("GND", "B.Cu", 0.22, [(13.32, 42.50), (11.97, 42.50)])
-        self.add_locked_poly("GND", "B.Cu", 0.22, [(11.25, 43.22), (11.25, 46.20)])
+        # 6. MK1 (TDK T5837 DS-000447) acoustic-vent-safe B.Cu fanouts (1=DATA, 2=SELECT->GND, 3=GND ring, 6=CLK, 7=VDD)
+        mk1_1 = (p[("MK1", "1")]["cx"], p[("MK1", "1")]["cy"])   # (9.178, 41.6625) PDM_DATA
+        mk1_2 = (p[("MK1", "2")]["cx"], p[("MK1", "2")]["cy"])   # (9.998, 41.6625) GND (SELECT)
+        mk1_6 = (p[("MK1", "6")]["cx"], p[("MK1", "6")]["cy"])   # (9.998, 43.3375) PDM_CLK
+        mk1_7 = (p[("MK1", "7")]["cx"], p[("MK1", "7")]["cy"])   # (9.178, 43.3375) +1V8 (VDD)
+        c25_1 = (p[("C25", "1")]["cx"], p[("C25", "1")]["cy"])   # (6.200, 43.3000) +1V8 decouple
+        # Tie MK1.2 (SELECT) into MK1.3 GND ring, and drop ring straight down outside Ø6 mm vent disc to GND via
+        self.add_locked_poly("GND", "B.Cu", 0.22, [mk1_2, (10.78, 42.03)])
+        self.add_locked_poly("GND", "B.Cu", 0.22, [(11.25, 43.16), (11.25, 46.20)])
         self.add_locked_via("GND", 11.25, 46.20)
-        self.add_locked_poly("GND", "B.Cu", 0.20, [(11.25, 43.22), (11.80, 43.40), (12.50, 43.40)])
+        # Straight non-crossing exits outside Ø6.0 mm vent disc (r > 3.5 mm)
+        self.add_locked_poly("PDM_DATA", "B.Cu", 0.16, [mk1_1, (mk1_1[0], 39.20)])
+        self.add_locked_poly("PDM_CLK",  "B.Cu", 0.16, [mk1_6, (mk1_6[0], 46.00)])
+        self.add_locked_poly("+1V8",     "B.Cu", 0.20, [mk1_7, (mk1_7[0], c25_1[1]), c25_1])
 
-        self.add_locked_poly("PDM_DATA", "B.Cu", 0.16, [(13.32, 41.60), (13.32, 39.30)])
-        self.add_locked_poly("PDM_CLK",  "B.Cu", 0.16, [(12.50, 41.60), (12.50, 39.30)])
-        self.add_locked_poly("+1V8",     "B.Cu", 0.20, [(13.32, 43.40), (14.40, 44.48), (14.40, 44.80)])
+        # 7. Direct short VDDUSB (+3V3_SW) decoupling wire: U1.48 (17.225, 17.70) -> C24.1 (18.80, 19.60)
+        u1_48 = (p[("U1", "48")]["cx"], p[("U1", "48")]["cy"])
+        c24_1 = (p[("C24", "1")]["cx"], p[("C24", "1")]["cy"])
+        self.add_locked_poly("+3V3_SW", "B.Cu", 0.16, [u1_48, (c24_1[0], u1_48[1]), c24_1])
 
     # ==========================================================================
     # STAGE B: CLEAN GND FANOUT (ONLY OBVIOUS EP/TIGHT CONNECTIONS FIRST)
@@ -424,7 +447,7 @@ class BoardRouter:
     def init_gnd_anchors(self):
         """Tie IC exposed-pad GND pins & obvious local GND pairs; leave tricky pads for A* GND drop."""
         p = self.pad_by_ref_num
-        self.gnd_done = {("MK1", "4"), ("MK1", "5"), ("MK1", "6")}
+        self.gnd_done = {("MK1", "2"), ("MK1", "3")}
 
         # Centered thermal vias in U3.11 & U7.25 exposed pads
         for ref, pn in [("U3", "11"), ("U7", "25")]:
@@ -439,11 +462,14 @@ class BoardRouter:
             self.add_locked_poly("GND", "B.Cu", 0.16, [(pad["cx"], pad["cy"]), (u3_ep["cx"], pad["cy"])])
             self.gnd_done.add(("U3", pn))
 
-        # U7.2, U7.11, U7.24 -> orthogonal into U7.25
+        # U7.2, U7.11, U7.24 -> orthogonal straight into U7.25 EP (works for any U7 rotation)
         u7_ep = p[("U7", "25")]
-        self.add_locked_poly("GND", "B.Cu", 0.18, [(p[("U7", "2")]["cx"], p[("U7", "2")]["cy"]), (u7_ep["cx"], p[("U7", "2")]["cy"])])
-        self.add_locked_poly("GND", "B.Cu", 0.18, [(p[("U7", "11")]["cx"], p[("U7", "11")]["cy"]), (p[("U7", "11")]["cx"], u7_ep["cy"])])
-        self.add_locked_poly("GND", "B.Cu", 0.18, [(p[("U7", "24")]["cx"], p[("U7", "24")]["cy"]), (p[("U7", "24")]["cx"], u7_ep["cy"])])
+        for pn in ("2", "11", "24"):
+            up = p[("U7", pn)]
+            if abs(up["cx"] - u7_ep["cx"]) > abs(up["cy"] - u7_ep["cy"]):
+                self.add_locked_poly("GND", "B.Cu", 0.18, [(up["cx"], up["cy"]), (u7_ep["cx"], up["cy"])])
+            else:
+                self.add_locked_poly("GND", "B.Cu", 0.18, [(up["cx"], up["cy"]), (up["cx"], u7_ep["cy"])])
         self.gnd_done.update({("U7", "2"), ("U7", "11"), ("U7", "24")})
 
         # U4.3, U4.5, U4.6 -> orthogonal tie
@@ -483,10 +509,9 @@ class BoardRouter:
             self.add_locked_via("GND", pts[-1][0], pts[-1][1])
             self.gnd_done.add(("U1", pn))
 
-        # Pre-anchor U1.47, J1.6, and C19.2 into clean open spots so they never get boxed in
+        # Pre-anchor U1.47 and C19.2 into clean open spots so they never get boxed in
         pre_gnd = [
             ("U1",    "47", (15.80, p[("U1", "47")]["cy"])),
-            ("J1",    "6",  (p[("J1", "6")]["cx"],     p[("J1", "6")]["cy"] + 1.80)),
             ("C19",   "2",  (p[("C19", "2")]["cx"],    p[("C19", "2")]["cy"] - 1.20)),
         ]
         for ref, pn, (vx, vy) in pre_gnd:
@@ -639,12 +664,16 @@ class BoardRouter:
         terms = []
         for p in self.pads_by_net[net]:
             if p["layer"] == "B.Cu":
-                if p["ref"] == "MK1" and p["num"] == "1":
-                    terms.append((0, 14.40, 44.80, None))
-                elif p["ref"] == "MK1" and p["num"] == "2":
-                    terms.append((0, 13.32, 39.30, None))
-                elif p["ref"] == "MK1" and p["num"] == "3":
-                    terms.append((0, 12.50, 39.30, None))
+                if p["ref"] == "MK1" and p["num"] == "7":
+                    # MK1.7 (+1V8) is already tied directly to C25.1 outside the vent disc
+                    continue
+                elif p["ref"] == "U1" and p["num"] == "48":
+                    # U1.48 (+3V3_SW VDDUSB) is already tied directly to C24.1
+                    continue
+                elif p["ref"] == "MK1" and p["num"] == "1":
+                    terms.append((0, p["cx"], 39.20, None))
+                elif p["ref"] == "MK1" and p["num"] == "6":
+                    terms.append((0, p["cx"], 46.00, None))
                 else:
                     terms.append((0, p["cx"], p["cy"], p))
         for v in self.fixed_vias:
@@ -850,7 +879,7 @@ class BoardRouter:
         def net_key(n):
             if n in ("BQ_ILIM", "BQ_ISET", "BQ_TS", "CHG_STAT1", "CHG_STAT2", "VDD11", "PDM_CLK", "PDM_DATA"):
                 return (0, len(self.pads_by_net[n]), n)
-            if n.startswith("SD_"):
+            if n.startswith("SD_") or n == "+3V3_SW":
                 return (1, len(self.pads_by_net[n]), n)
             if n in ("RTC_32K", "I2C_SCL", "I2C_SDA", "SWDIO", "SWCLK", "NRST"):
                 return (2, len(self.pads_by_net[n]), n)
@@ -1216,8 +1245,9 @@ class BoardRouter:
         for p in self.pads_by_net[net_name]:
             if p["layer"] != "B.Cu" or (p["ref"], p["num"]) in done_set:
                 continue
-            if net_name == "+1V8" and p["ref"] == "MK1" and p["num"] == "1":
-                terms.append((14.40, 44.80, None, ("MK1", "1")))
+            if net_name == "+1V8" and p["ref"] == "MK1" and p["num"] == "7":
+                # Already hard-wired directly to C25.1 on B.Cu
+                continue
             else:
                 terms.append((p["cx"], p["cy"], p, (p["ref"], p["num"])))
         print(f"[{net_name}] Fanning out {len(terms)} B.Cu pads to plane...", flush=True)
@@ -1562,8 +1592,8 @@ def main():
             if (ref, pn) in done_set:
                 continue
             pad = rt.pad_by_ref_num[(ref, pn)]
-            tcx, tcy = (14.40, 44.80) if (net_name == "+1V8" and ref == "MK1" and pn == "1") else (pad["cx"], pad["cy"])
-            rt._clear_pad_entry(hard_g, tcx, tcy, None if (net_name == "+1V8" and ref == "MK1") else pad)
+            tcx, tcy = pad["cx"], pad["cy"]
+            rt._clear_pad_entry(hard_g, tcx, tcy, pad)
             sx, sy = gx(tcx), gy(tcy)
             dist = {(sx, sy): 0.0}; par = {}; heap = [(0.0, sx, sy)]; found = None
             while heap:

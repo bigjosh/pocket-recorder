@@ -325,11 +325,12 @@ def register_all_symbols():
         half_w_u=4,
     )
     register_box_symbol(
-        "47219-2001", "J",
+        "MEM2075-00-140-01-A", "J",
         left_pins=[
             ("4", "VDD", "power_in"), ("7", "DAT0", "bidirectional"), ("8", "DAT1", "bidirectional"),
             ("1", "DAT2", "bidirectional"), ("2", "CD/DAT3", "bidirectional"),
             ("5", "CLK", "input"), ("3", "CMD", "bidirectional"), ("6", "VSS", "power_in"),
+            ("CD", "CD_SW", "passive"),
         ],
         right_pins=[
             ("SH1", "SHIELD1", "passive"), ("SH2", "SHIELD2", "passive"),
@@ -345,8 +346,8 @@ def register_all_symbols():
     )
     register_box_symbol(
         "T5837_MIC", "MK",
-        left_pins=[("1", "VDD", "power_in"), ("4", "SELECT", "input"), ("5", "GND", "power_in"), ("6", "RING", "power_in")],
-        right_pins=[("3", "CLK", "input"), ("2", "DATA", "output")],
+        left_pins=[("7", "VDD", "power_in"), ("2", "SELECT", "input"), ("3", "GND_RING", "power_in")],
+        right_pins=[("6", "CLK", "input"), ("1", "DATA", "output"), ("4", "NC_4", "no_connect"), ("5", "NC_5", "no_connect")],
         half_w_u=4,
     )
     register_box_symbol(
@@ -369,6 +370,12 @@ def register_all_symbols():
     )
     register_box_symbol(
         "MAGNET_HOLE", "MH",
+        left_pins=[],
+        right_pins=[],
+        half_w_u=3,
+    )
+    register_box_symbol(
+        "LIGHT_PORT", "H",
         left_pins=[],
         right_pins=[],
         half_w_u=3,
@@ -571,14 +578,19 @@ def build_schematic():
     place_part(
         "T5837_MIC", "MK1", "MMICT5837-00-012",
         "Audio:TDK_T5837_T5838_BottomPort", "MMICT5837-00-012", 22, 80,
-        {"1": "+1V8", "2": "PDM_DATA", "3": "PDM_CLK", "4": "GND", "5": "GND", "6": "GND"},
+        {"1": "PDM_DATA", "2": "GND", "3": "GND", "6": "PDM_CLK", "7": "+1V8"},
     )
     place_part("C_0603", "C25", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 22, 96, {"1": "+1V8", "2": "GND"}, stub_u=1)
 
     place_part(
-        "RGB_LED_CA", "D2", "XZMDKCBDDG45S-9",
-        "LED_SMD:SunLED_XZMDKCBDDG45S-9_ReverseMount", "XZMDKCBDDG45S-9", 54, 76,
+        "RGB_LED_CA", "D2", "APFA3010SEEZGKQBKC",
+        "LED_SMD:LED_Kingbright_APFA3010_3x1.5mm_Horizontal", "APFA3010SEEZGKQBKC", 54, 76,
         {"1": "LED_R_K", "2": "VSYS", "3": "LED_G_K", "4": "LED_B_K"},
+    )
+    place_part(
+        "LIGHT_PORT", "H_LED", "LED_PORT_0.60MM",
+        "Custom:LED_LightPort_0.60mm_NPTH", "LIGHT_PORT_0.60MM", 62, 114,
+        {}, in_bom="no",
     )
     place_part("R_0603", "R3",  "2.2k",  "Resistor_SMD:R_0603_1608Metric", "RC0603FR-072K2L", 54, 86,  {"1": "LED_R", "2": "LED_R_K"}, stub_u=1)
     place_part("R_0603", "R1",  "1k",    "Resistor_SMD:R_0603_1608Metric", "RC0603FR-071KL",  54, 92,  {"1": "LED_G", "2": "LED_G_K"}, stub_u=1)
@@ -630,8 +642,8 @@ def build_schematic():
     place_part("C_0603", "C23", "100nF", "Resistor_SMD:R_0603_1608Metric", "CL10B104KB8NNNC", 182, 147, {"1": "+3V3_SW", "2": "GND"}, stub_u=1)
 
     place_part(
-        "47219-2001", "J1", "47219-2001",
-        "Connector_Card:microSD_HC_Molex_47219-2001", "47219-2001", 210, 118,
+        "MEM2075-00-140-01-A", "J1", "MEM2075-00-140-01-A",
+        "Connector_Card:microSD_HC_GCT_MEM2075-00-140-01-A", "MEM2075-00-140-01-A", 210, 118,
         {
             "1": "SD_D2_3V", "2": "SD_D3_3V", "3": "SD_CMD_3V", "4": "+3V3_SW",
             "5": "SD_CLK_3V", "6": "GND", "7": "SD_D0_3V", "8": "SD_D1_3V",

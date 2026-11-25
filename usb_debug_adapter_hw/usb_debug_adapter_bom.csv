@@ -1,0 +1,8 @@
+Designator,Qty,MPN,Manufacturer,Package,Description,Order_Link
+J1,1,USB4105-GF-A,GCT,USB-C 16P Top-Mount,USB 2.0 Type-C Receptacle (4x THT Shield Legs),https://www.digikey.com/en/products/detail/gct/USB4105-GF-A/10255375
+J2,1,FTSH-105-01-L-DV-K,Samtec,2x5 1.27mm Vertical SMD,10-Pin Keyed Shrouded ARM Cortex Debug Header (SMT),https://www.digikey.com/en/products/result?keywords=FTSH-105-01-L-DV-K
+J3,1,TSM-105-01-L-SV,Samtec,1x5 2.54mm Vertical SMD,"5-Pin 0.1-inch SWD Breakout Pin Header (SMT, SAM10797-ND)",https://www.digikey.com/en/products/result?keywords=TSM-105-01-L-SV
+U1,1,AP2112K-1.8TRG1,Diodes Inc.,SOT-23-5,1.8V 600mA LDO for Debugger VTref (from VBUS_5V),https://www.digikey.com/en/products/result?keywords=AP2112K-1.8TRG1
+"R1,R2",2,RC0603FR-075K1L,Yageo,0603,5.1k 1% USB-C UFP CC1/CC2 Pull-Down,https://www.digikey.com/en/products/detail/yageo/RC0603FR-075K1L/729752
+"C1,C2",2,CL10A105KB8NNNC,Samsung,0603,1uF 50V X5R (AP2112K-1.8 IN/OUT Decoupling),https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A105KB8NNNC/3887518
+SP1-SP7,7,S7241-45R,Harwin,SMT 3.0x1.5x1.3mm,"Gold SMT Spring Finger (1.0mm working H, ~40gf)",https://www.digikey.com/en/products/detail/harwin-inc/S7241-45R/5177553

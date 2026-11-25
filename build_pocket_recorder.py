@@ -61,7 +61,7 @@ KICAD_PRO = {
             "rules": {
                 "min_clearance": 0.127,
                 "min_copper_edge_clearance": 0.3,
-                "min_hole_clearance": 0.25,
+                "min_hole_clearance": 0.20,  # T5837 DS-000447 ring ID 1.025mm around 0.60mm port = 0.2125mm (>=0.15mm PCBWay)
                 "min_hole_to_hole": 0.25,
                 "min_silk_clearance": 0.15,
                 "min_through_hole_diameter": 0.2,
@@ -261,8 +261,8 @@ MPN_MAP = {
     "U5": "AP2112K-3.3TRG1",
     "U7": "TXS02612RTWR",
     "D1": "USBLC6-2SC6Y",
-    "D2": "XZMDKCBDDG45S-9",
-    "J1": "47219-2001",
+    "D2": "APFA3010SEEZGKQBKC",
+    "J1": "MEM2075-00-140-01-A",
     "Y1": "CX3225SB16000D0FLJCC",
     "L1": "DFE201610E-2R2M=P2",
     "L2": "DFE201610E-2R2M=P2",
@@ -309,6 +309,7 @@ MPN_MAP = {
     "J_BAT": "SOLDER_PADS",
     "MH1": "MAGNET_3x1.5MM_N52",
     "MH2": "MAGNET_3x1.5MM_N52",
+    "H_LED": "LIGHT_PORT_0.60MM",
 }
 
 
@@ -326,12 +327,12 @@ def model_block_for_ref(ref):
         "U2":  ("Crystal.3dshapes/Crystal_SMD_MicroCrystal_CC7V-T1A-2Pin_3.2x1.5mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "U3":  ("Package_DFN_QFN.3dshapes/Texas_DLH0010A_WSON-10-1EP_2.2x2mm_P0.4mm_EP0.9x1.5mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "U4":  ("Package_DFN_QFN.3dshapes/DFN-8-1EP_2x2mm_P0.5mm_EP0.6x1.2mm.step", (0, 0, 0), (0.75, 1.0, 1.0), (0, 0, 0)),
-        "U5":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-5.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
+        "U5":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-5.step", (0, 0, 0), (1, 1, 1), (0, 0, 90)),
         "U7":  ("Package_DFN_QFN.3dshapes/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "D1":  ("Package_TO_SOT_SMD.3dshapes/SOT-23-6.step", (0, 0, 0), (1, 1, 1), (0, 0, 90)),
-        "D2":  ("LED_SMD.3dshapes/LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
-        "J1":  ("${KIPRJMOD}/3dmodels/microSD_HC_Molex_47219-2001.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
-        "MK1": ("Sensor_Audio.3dshapes/InvenSense_ICS-43434-6_3.5x2.65mm.step", (0.71, 0, 0), (1, 1, 1), (0, 0, 90)),
+        "D2":  ("${KIPRJMOD}/3dmodels/LED_Kingbright_APFA3010.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
+        "J1":  ("${KIPRJMOD}/3dmodels/microSD_GCT_MEM2075.wrl", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
+        "MK1": ("Sensor_Audio.3dshapes/InvenSense_ICS-43434-6_3.5x2.65mm.step", (-0.71, 0, 0), (1, 1, 1), (0, 0, -90)),
         "Y1":  ("Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "L1":  ("Inductor_SMD.3dshapes/L_Murata_DFE201610P.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
         "L2":  ("Inductor_SMD.3dshapes/L_Murata_DFE201610P.step", (0, 0, 0), (1, 1, 1), (0, 0, 0)),
@@ -381,16 +382,17 @@ def fp_wrapper(
   )"""
 
 
-def smd_pad(num, px, py, sx, sy, net_name, side="B", rot=0, paste=True, mask_margin=None):
+def smd_pad(num, px, py, sx, sy, net_name, side="B", rot=0, paste=True, mask_margin=None, paste_margin=None):
     layers = [f'"{side}.Cu"']
     if paste:
         layers.append(f'"{side}.Paste"')
     layers.append(f'"{side}.Mask"')
     mm = f" (solder_mask_margin {mask_margin:.3f})" if mask_margin is not None else ""
+    pm = f" (solder_paste_margin {paste_margin:.3f})" if paste_margin is not None else ""
     return (
         f'    (pad "{num}" smd roundrect (at {px:.3f} {py:.3f} {rot}) '
         f'(size {sx:.3f} {sy:.3f}) (layers {" ".join(layers)}) '
-        f'(roundrect_rratio 0.12){mm} {net_s(net_name)} (uuid "{uid()}"))'
+        f'(roundrect_rratio 0.12){mm}{pm} {net_s(net_name)} (uuid "{uid()}"))'
     )
 
 
@@ -507,93 +509,155 @@ def fp_rv3032(ref, val, x, y, rot, pnets):
 
 def fp_t5837(ref, val, x, y, rot, pnets):
     """
-    TDK T5837 / T5838 bottom-port PDM MEMS mic (3.50 x 2.65 mm) aligned so the
-    0.60 mm NPTH acoustic port sits at (x, y). Uses a hollow custom annular ring
-    pad (ID=1.14 mm -> 0.27 mm >= 0.25 mm hole clearance, OD=1.74 mm) with zero
-    solder paste inside the hole.
+    TDK InvenSense T5837 (MMICT5837-00-012) bottom-port PDM MEMS mic (3.50 x 2.65 x 0.98 mm),
+    exact official DS-000447 Rev 1.1 Figs. 3, 18, 19 & 20 land pattern on B.Cu:
+      - Acoustic port 0.60 mm NPTH centered at (0, 0) (TDK spec: 0.50..1.00 mm)
+      - Pin 3 (GND): hollow annular ring centered at (0, 0), ID=1.025 mm, OD=1.625 mm
+        (R_mid=0.6625 mm, stroke=0.300 mm; hole-to-copper gap = 0.2125 mm >= 0.20 mm)
+      - Pin 1 (DATA):   (-2.072, -0.8375), 0.522 x 0.725 mm (paste 0.422 x 0.625)
+      - Pin 2 (SELECT): (-1.252, -0.8375), 0.522 x 0.725 mm (tied GND -> Right/DATA1)
+      - Pin 4 (NC):     (+0.740, -1.0250), 0.300 x 0.300 mm (paste 0.270 x 0.270)
+      - Pin 5 (NC):     (+0.740, +1.0250), 0.300 x 0.300 mm (paste 0.270 x 0.270)
+      - Pin 6 (CLK):    (-1.252, +0.8375), 0.522 x 0.725 mm
+      - Pin 7 (VDD):    (-2.072, +0.8375), 0.522 x 0.725 mm
     """
     hole = (
         f'    (pad "" np_thru_hole circle (at 0 0) (size 0.60 0.60) (drill 0.60) '
         f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))'
     )
-    # Custom hollow annular ring pad matching KiCad Sensor_Audio convention
+    # Pin 3: custom hollow annular ring pad (ID=1.025 mm, OD=1.625 mm, stroke=0.300 mm)
     ring = (
-        f'    (pad "6" smd custom (at 0.720 0.000 {rot}) (size 0.300 0.300) '
+        f'    (pad "3" smd custom (at 0.6625 0.000 {rot}) (size 0.300 0.300) '
         f'(layers "B.Cu" "B.Mask") '
         f'(options (clearance outline) (anchor circle)) '
-        f'(primitives (gr_circle (center -0.720 0.000) (end 0.000 0.000) (width 0.300) (fill no))) '
-        f'{net_s("GND")} (uuid "{uid()}"))'
+        f'(primitives (gr_circle (center -0.6625 0.000) (end 0.000 0.000) (width 0.300) (fill no))) '
+        f'{net_s(pnets.get(3, "GND"))} (uuid "{uid()}"))'
     )
-    # TDK 3.50 x 2.65 mm pad spacing relative to acoustic port at (0,0), mirrored for B.Cu
-    sig_coords = {
-        1: (2.070,  0.900),  # VDD
-        2: (2.070, -0.900),  # DATA
-        3: (1.250, -0.900),  # CLK
-        4: (1.250,  0.900),  # SELECT (GND = Left)
-        5: (2.070,  0.000),  # GND
+    rect_pads = {
+        1: (-2.072, -0.8375),  # DATA
+        2: (-1.252, -0.8375),  # SELECT (GND = DATA1/Right)
+        6: (-1.252,  0.8375),  # CLK
+        7: (-2.072,  0.8375),  # VDD (+1V8)
     }
-    pads = [hole, ring] + [
-        smd_pad(str(k), cx, cy, 0.52, 0.58, pnets.get(k, ""), "B", rot=rot)
-        for k, (cx, cy) in sig_coords.items()
-    ]
-    # Segmented paste arcs on B.Paste around acoustic ring (no paste in hole)
-    paste_segs = []
-    for a0, a1 in [(10, 80), (100, 170), (190, 260), (280, 350)]:
-        r_in, r_out = 0.59, 0.84
+    nc_pads = {
+        4: (0.740, -1.025),    # NC
+        5: (0.740,  1.025),    # NC
+    }
+    pads = [hole, ring]
+    for k, (cx, cy) in rect_pads.items():
+        pads.append(smd_pad(str(k), cx, cy, 0.522, 0.725, pnets.get(k, ""), "B", rot=rot, paste_margin=-0.05))
+    for k, (cx, cy) in nc_pads.items():
+        pads.append(smd_pad(str(k), cx, cy, 0.300, 0.300, pnets.get(k, ""), "B", rot=rot, paste_margin=-0.015))
+    # Segmented paste arcs on B.Paste matching DS-000447 Fig. 19 (ID=1.025, OD=1.525, 0.1 mm gaps)
+    extras = []
+    for a0, a1 in [(5, 85), (95, 175), (185, 265), (275, 355)]:
+        r_in, r_out = 0.5125, 0.7625
         pts = []
         for a in range(a0, a1 + 1, 10):
             rad = math.radians(a)
-            pts.append(f"(xy {r_out*math.cos(rad):.3f} {r_out*math.sin(rad):.3f})")
+            pts.append(f"(xy {r_out*math.cos(rad):.4f} {r_out*math.sin(rad):.4f})")
         for a in range(a1, a0 - 1, -10):
             rad = math.radians(a)
-            pts.append(f"(xy {r_in*math.cos(rad):.3f} {r_in*math.sin(rad):.3f})")
-        paste_segs.append(
+            pts.append(f"(xy {r_in*math.cos(rad):.4f} {r_in*math.sin(rad):.4f})")
+        extras.append(
             f'    (fp_poly (pts {" ".join(pts)}) (stroke (width 0) (type solid)) '
             f'(fill yes) (layer "B.Paste") (uuid "{uid()}"))'
         )
+    extras.append(
+        f'    (fp_rect (start -2.46 -1.325) (end 1.04 1.325) '
+        f'(stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))'
+    )
     return fp_wrapper(
         "Audio:TDK_T5837_T5838_BottomPort", ref, val, x, y, rot, "B.Cu",
-        "\n".join(pads), "\n".join(paste_segs), hide_ref=True,
+        "\n".join(pads), "\n".join(extras), hide_ref=True,
     )
 
 
-def fp_rgb_led(ref, val, x, y, rot, pnets):
-    """SunLED XZMDKCBDDG45S-9 reverse-mount RGB LED centered over 0.60 mm NPTH hole, mirrored for B.Cu."""
+def fp_apfa3010(ref, val, x, y, rot, pnets):
+    """
+    Kingbright APFA3010SEEZGKQBKC right-angle (side-emitting) RGB SMD LED (3.0 x 1.5 x 1.00 mm H),
+    exact KiCad official LED_Kingbright_APFA3010_3x1.5mm_Horizontal land pattern mirrored for B.Cu:
+      - At rot=0 on B.Cu, clear semicircular lens dome faces +Y (y = +0.25..+1.25).
+      - At rot=180 on B.Cu, dome faces -Y (straight UP toward the Ø0.60 mm light port H_LED!).
+      - Common Anode: 1=Red (-1.50, 0), 2=CA (+1.50, 0), 3=Green (+0.40, -0.45), 4=Blue (-0.40, -0.45).
+      - Zero underside protrusion (0.00 mm below B.Cu); 0.40 mm inter-pad gaps -> 0.30 mm black mask dams.
+    """
+    pads = [
+        smd_pad("1", -1.50,  0.00, 1.00, 0.90, pnets.get(1, ""), "B", rot=rot),
+        smd_pad("2",  1.50,  0.00, 1.00, 0.90, pnets.get(2, ""), "B", rot=rot),
+        smd_pad("3",  0.40, -0.45, 0.40, 0.80, pnets.get(3, ""), "B", rot=rot),
+        smd_pad("4", -0.40, -0.45, 0.40, 0.80, pnets.get(4, ""), "B", rot=rot),
+    ]
+    extras = "\n".join([
+        f'    (fp_rect (start -1.50 -0.25) (end 1.50 0.25) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
+        f'    (fp_arc (start -1.00 0.25) (mid 0.00 1.25) (end 1.00 0.25) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
+    ])
+    return fp_wrapper(
+        "LED_SMD:LED_Kingbright_APFA3010_3x1.5mm_Horizontal", ref, val, x, y, rot, "B.Cu",
+        "\n".join(pads), extras, hide_ref=True,
+    )
+
+
+def fp_led_hole(ref, x, y):
+    """
+    Ø0.60 mm NPTH light-port pinhole at (18.75, 42.50) symmetrical with MK1 (11.25, 42.50).
+    Includes a white B.SilkS reflector ring on the parts side (r_in=0.55 > 0.45 mm hole clearance)
+    to help reflect light from the side-emitting APFA3010 + external diffuser through the pinhole.
+    """
     hole = (
         f'    (pad "" np_thru_hole circle (at 0 0) (size 0.60 0.60) (drill 0.60) '
         f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))'
     )
-    coords = {1: (-1.40, 0.80), 2: (1.40, 0.80), 3: (1.40, -0.80), 4: (-1.40, -0.80)}
-    pads = [hole] + [smd_pad(str(k), cx, cy, 1.00, 0.90, pnets.get(k, ""), "B", rot=rot) for k, (cx, cy) in coords.items()]
-    return fp_wrapper("LED_SMD:SunLED_XZMDKCBDDG45S-9_ReverseMount", ref, val, x, y, rot, "B.Cu", "\n".join(pads), hide_ref=True)
+    reflector = (
+        f'    (fp_circle (center 0 0) (end 0.90 0) '
+        f'(stroke (width 0.70) (type solid)) (fill no) (layer "B.SilkS") (uuid "{uid()}"))'
+    )
+    return fp_wrapper(
+        "Custom:LED_LightPort_0.60mm_NPTH", ref, "LED_PORT_0.60MM", x, y, 0, "B.Cu",
+        hole, reflector, hide_ref=True,
+    )
 
 
-def fp_molex_47219_2001(ref, val, x, y, rot, pnets):
+def fp_gct_mem2075(ref, val, x, y, rot, pnets):
     """
-    Molex 47219-2001 hinged clamshell microSD socket (1.90 mm height, 13.60 x 14.50 mm body),
-    exact KiCad official microSD_HC_Molex_47219-2001.kicad_mod pad coordinates mirrored for B.Cu:
-      - Pins 1..8 at y = +2.10 (B.Cu), pitch 1.10 mm, x = -3.205 .. +4.495, size 0.80 x 1.50 mm
-      - 4 shield/hinge anchor tabs at x = +/-6.875, y = +4.70 / -3.60, size 1.45 x 2.00 mm
-      - Flip-open lid opens upward 90 deg -> ZERO linear slide-out clearance required!
+    GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD socket (15.05 x 14.50 mm body),
+    exact official GCT datasheet (Rev B1) land pattern on B.Cu, rotated 90 deg so the card slot
+    opens toward +X (right PCB edge x=30.0 mm):
+      - Rigid B.Cu map from datasheet (u right, v down): x_local = v - 7.70, y_local = u - 8.075 (det = -1)
+      - 9 signal pads at x_local = -7.70 (1.40 x 0.62 mm, 1.10 mm pitch): CD, 8..1 from -Y to +Y
+      - 4 shield GND pads (2.40 x 1.10 mm) at x_local = -5.70/+3.30, y_local = +/-8.075
+      - 2 locating post NPTH holes (Ø0.95 mm) at x_local = +3.72, y_local = -3.875 / +2.925
+      - Front shell edge at x_local = +7.70 -> locked card (+2.5 mm) flush at x=30.00 mm when origin x=19.80
     """
     pads = []
-    for i in range(8):
-        px = -3.205 + i * 1.10
-        pads.append(smd_pad(str(i + 1), px, 2.10, 0.80, 1.50, pnets.get(i + 1, ""), "B", rot=rot))
-    sh_coords = [
-        ("SH1", -6.875,  4.70, 1.45, 2.00),
-        ("SH2", -6.875, -3.60, 1.45, 2.00),
-        ("SH3",  6.875,  4.70, 1.45, 2.00),
-        ("SH4",  6.875, -3.60, 1.45, 2.00),
-    ]
-    for sh_name, sx, sy, sw, sh in sh_coords:
-        pads.append(smd_pad(sh_name, sx, sy, sw, sh, "GND", "B", rot=rot))
+    # 9 signal pads (CD, 8, 7, 6, 5, 4, 3, 2, 1) along x_local = -7.70
+    sig_names = ["CD", "8", "7", "6", "5", "4", "3", "2", "1"]
+    for idx, pname in enumerate(sig_names):
+        py = -6.695 + idx * 1.10
+        net = pnets.get(pname) or (pnets.get(int(pname)) if pname.isdigit() else "")
+        pads.append(smd_pad(pname, -7.70, py, 1.40, 0.62, net, "B", rot=rot))
+    # 4 shield anchor pads
+    for sh_name, sx, sy in [
+        ("SH1", -5.70, -8.075),
+        ("SH2",  3.30, -8.075),
+        ("SH3", -5.70,  8.075),
+        ("SH4",  3.30,  8.075),
+    ]:
+        pads.append(smd_pad(sh_name, sx, sy, 2.40, 1.10, "GND", "B", rot=rot))
+    # 2 locating post NPTH holes (Ø0.95 mm)
+    for hx, hy in [(3.72, -3.875), (3.72, 2.925)]:
+        pads.append(
+            f'    (pad "" np_thru_hole circle (at {hx:.3f} {hy:.3f}) (size 0.95 0.95) (drill 0.95) '
+            f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))'
+        )
     extras = "\n".join([
-        f'    (fp_rect (start -7.85 -7.50) (end 7.85 7.50) (stroke (width 0.10) (type solid)) (layer "B.CrtYd") (uuid "{uid()}"))',
-        f'    (fp_rect (start -6.80 -7.25) (end 6.80 7.25) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
+        f'    (fp_rect (start -8.65 -8.85) (end 8.00 8.85) (stroke (width 0.10) (type solid)) (layer "B.CrtYd") (uuid "{uid()}"))',
+        f'    (fp_rect (start -6.90 -7.525) (end 7.70 7.525) (stroke (width 0.10) (type solid)) (layer "B.Fab") (uuid "{uid()}"))',
+        # GCT datasheet B.Cu contact keep-out region (10.20 x 4.05 mm): no exposed copper/vias on B.Cu
+        f'    (fp_rect (start -4.20 -7.525) (end -0.15 2.675) (stroke (width 0.10) (type dash)) (layer "Dwgs.User") (uuid "{uid()}"))',
     ])
     return fp_wrapper(
-        "Connector_Card:microSD_HC_Molex_47219-2001", ref, val, x, y, rot, "B.Cu",
+        "Connector_Card:microSD_HC_GCT_MEM2075-00-140-01-A", ref, val, x, y, rot, "B.Cu",
         "\n".join(pads), extras, ref_xy=(0.0, 0.0), hide_ref=False,
     )
 
@@ -747,8 +811,8 @@ def build_pcb(extra_routing=""):
         1: "GND", 2: "I2C_SDA", 3: "RTC_INT", 4: "GND",
         5: "GND", 6: "+1V8", 7: "RTC_32K", 8: "I2C_SCL"
     }))
-    # U7 placed at (6.45, 29.85) — cleanly outside the F.Mask thumbprint so ALL 1V8/3V pins can drop vias!
-    fps.append(fp_wqfn24("U7", "TXS02612RTWR", 6.45, 29.85, 0, {
+    # U7 placed at (5.40, 29.85) rot=90 — cleanly outside F.Mask thumbprint; 3.3V bus faces RIGHT in 1:1 planar order to J1 (MEM2075)!
+    fps.append(fp_wqfn24("U7", "TXS02612RTWR", 5.40, 29.85, 90, {
         1: "SD_D2_1V8", 2: "GND", 3: "SD_D3_1V8", 4: "SD_CMD_1V8", 5: "+1V8",
         6: "SD_D0_1V8", 7: "SD_D1_1V8", 9: "SD_CLK_1V8", 11: "GND",
         16: "SD_D1_3V", 17: "+3V3_SW", 18: "SD_D0_3V", 19: "SD_CLK_3V",
@@ -759,27 +823,33 @@ def build_pcb(extra_routing=""):
     fps.append(fp_sot23_5("U5", "AP2112K-3.3TRG1", 4.2, 35.6, 0, {
         1: "VSYS", 2: "GND", 3: "SD_PWR_EN", 5: "+3V3_SW"
     }))
-    # J1 at (21.2, 30.60) rot=0: Molex 47219-2001 hinged clamshell microSD socket
-    # Body [14.40..28.00, 23.35..37.85], outer shield pads [13.60..28.80] — strictly inside [1..29, 1..47]!
-    # Lid flips open upward 90 deg -> zero slide-out clearance required!
-    fps.append(fp_molex_47219_2001("J1", "47219-2001", 21.2, 30.60, 0, {
+    # J1 at (19.80, 30.10) rot=0: GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD
+    # Rotated 90 deg in footprint so card ejects off right edge (x=30.0 mm):
+    #   - Body [12.90..27.50, 22.575..37.625], outer pads [11.40..24.30, 21.475..38.725] inside [1..29, 1..47]
+    #   - Locked microSD (+2.5 mm past front shell edge 27.50) ends flush at x=30.00 mm; unlocks to x=33.1 mm
+    fps.append(fp_gct_mem2075("J1", "MEM2075-00-140-01-A", 19.80, 30.10, 0, {
         1: "SD_D2_3V", 2: "SD_D3_3V", 3: "SD_CMD_3V", 4: "+3V3_SW",
         5: "SD_CLK_3V", 6: "GND", 7: "SD_D0_3V", 8: "SD_D1_3V",
     }))
+    # MK1: TDK T5837 exact DS-000447 pinout (1=DATA, 2=SELECT->GND, 3=GND ring, 4/5=NC, 6=CLK, 7=VDD)
     fps.append(fp_t5837("MK1", "MMICT5837-00-012", 11.25, 42.5, 0, {
-        1: "+1V8", 2: "PDM_DATA", 3: "PDM_CLK", 4: "GND", 5: "GND", 6: "GND"
+        1: "PDM_DATA", 2: "GND", 3: "GND", 6: "PDM_CLK", 7: "+1V8"
     }))
-    fps.append(fp_rgb_led("D2", "XZMDKCBDDG45S-9", 18.75, 42.5, 0, {
+    # H_LED: Ø0.60 mm NPTH front light port at (18.75, 42.50), symmetrical with MK1 (11.25, 42.50)
+    fps.append(fp_led_hole("H_LED", 18.75, 42.50))
+    # D2: Kingbright APFA3010SEEZGKQBKC right-angle RGB LED (1.00 mm H, zero underside protrusion)
+    # Placed at (18.75, 45.95) rot=180 -> dome face at y=44.70 (1.90 mm from hole edge y=42.80), aiming UP (-Y) at H_LED
+    fps.append(fp_apfa3010("D2", "APFA3010SEEZGKQBKC", 18.75, 45.95, 180, {
         1: "LED_R_K", 2: "VSYS", 3: "LED_G_K", 4: "LED_B_K"
     }))
-    fps.append(fp_bat_pads(24.6, 45.4))
+    fps.append(fp_bat_pads(25.2, 45.4))
 
     # --- 0603 Passives (Simplified 46-part holistic BOM: consolidated values, zero redundant caps/pull-ups) ---
     passives = [
-        # LED resistors (U2) below J1, above D2
-        ("R1", "1k",   16.2, 39.2, 0, "LED_G", "LED_G_K"),
-        ("R2", "1k",   19.6, 39.2, 0, "LED_B", "LED_B_K"),
-        ("R3", "2.2k", 23.0, 39.2, 0, "LED_R", "LED_R_K"),
+        # LED resistors (U2) below J1 (y>=38.725), above D2 (y<=41.25)
+        ("R1", "1k",   16.2, 39.9, 0, "LED_G", "LED_G_K"),
+        ("R2", "1k",   19.6, 39.9, 0, "LED_B", "LED_B_K"),
+        ("R3", "2.2k", 23.0, 39.9, 0, "LED_R", "LED_R_K"),
         # BQ25185 config (100% planar fanout from U3 pins 6/7/8, clear of MH2 magnet hole at 27.65, 3.50!)
         ("R6", "10k",  24.0,  3.1, 180, "BQ_TS",   "GND"),
         ("R5", "18k",  28.48, 6.7, 270, "BQ_ILIM", "GND"),
@@ -793,10 +863,10 @@ def build_pcb(extra_routing=""):
         # Bulk & Decoupling Capacitors (0603, consolidated to 10uF / 2.2uF / 1uF / 100nF / 12pF)
         ("C1",  "10uF",  25.2,  8.8, 0,  "VSYS",     "GND"),
         ("C2",  "10uF",  21.6, 13.8, 0,  "+1V8",     "GND"),
-        ("C3",  "10uF",  10.8, 35.4, 0,  "+3V3_SW",  "GND"),
+        ("C3",  "10uF",   3.2, 39.2, 0,  "+3V3_SW",  "GND"),
         ("C5",  "10uF",   5.8,  6.8, 0,  "+1V8",     "GND"),
         ("C6",  "2.2uF",  9.6,  4.0, 0,  "VDD11",    "GND"),
-        ("C7",  "2.2uF", 11.8, 22.8, 0,  "VDD11",    "GND"),
+        ("C7",  "2.2uF",  9.7, 22.4, 0,  "VDD11",    "GND"),
         ("C8",  "1uF",   24.4,  1.6, 0,  "VBUS_5V",  "GND"),
         ("C9",  "1uF",   24.4, 17.4, 90, "VBAT",     "GND"),
         ("C12", "1uF",    1.9, 36.2, 90, "VSYS",     "GND"),
@@ -804,10 +874,10 @@ def build_pcb(extra_routing=""):
         ("C16", "100nF",  3.0,  8.8, 0,  "+1V8",     "GND"),
         ("C17", "100nF",  3.0, 10.6, 0,  "NRST",     "GND"),
         ("C18", "100nF", 19.6, 11.4, 90, "+1V8",     "GND"),
-        ("C19", "100nF", 14.7, 22.8, 0,  "+1V8",     "GND"),
+        ("C19", "100nF",  6.8, 22.8, 0,  "+1V8",     "GND"),
         ("C21", "100nF",  3.8, 20.8, 0,  "+1V8",     "GND"),
-        ("C22", "100nF",  6.2, 25.4, 0,  "+1V8",     "GND"),
-        ("C23", "100nF", 11.0, 32.8, 180, "+3V3_SW", "GND"),
+        ("C22", "100nF",  3.4, 25.4, 0,  "+1V8",     "GND"),
+        ("C23", "100nF", 10.0, 36.2, 90, "+3V3_SW",  "GND"),
         ("C24", "100nF", 19.6, 19.6, 0,  "+3V3_SW",  "GND"),
         ("C25", "100nF",  6.2, 42.5, 90, "+1V8",     "GND"),
         ("C27", "100nF", 22.6, 19.6, 0,  "VBAT_ADC", "VBAT_EN"),
@@ -907,15 +977,15 @@ def build_pcb(extra_routing=""):
 # ==============================================================================
 BOM_ROWS = [
     ("U1", 1, "STM32U595RJT6Q", "STMicroelectronics", "LQFP64", "MCU 4MB USB-HS SMPS (drop-in for U5A5/U585/U575 Q)", "https://www.mouser.com/en/ProductDetail/STMicroelectronics/STM32U595RJT6Q?qs=amGC7iS6iy%2Fnod5kGWzwSQ%3D%3D"),
-    ("MK1", 1, "MMICT5837-00-012", "TDK InvenSense", "LGA-6 Bottom Port", "PDM MEMS Mic T5837 (fits T5838)", "https://www.digikey.com/en/products/detail/tdk-invensense/MMICT5837-00-012/16903859"),
+    ("MK1", 1, "MMICT5837-00-012", "TDK InvenSense", "LGA-7 Bottom Port", "PDM MEMS Mic T5837 (DS-000447 exact)", "https://www.digikey.com/en/products/detail/tdk-invensense/MMICT5837-00-012/16903859"),
     ("U2", 1, "RV-3032-C7-32.768KHZ-2.5PPM-TA-QC", "Micro Crystal", "SON-8", "RTC +/-2.5ppm 32.768kHz CLKOUT", "https://www.digikey.com/en/products/detail/micro-crystal-ag/RV-3032-C7-32-768KHZ-2-5PPM-TA-QC/16273061"),
     ("U3", 1, "BQ25185DLHR", "Texas Instruments", "WSON-10", "Linear Power-Path Charger 250mA", "https://www.digikey.com/en/products/detail/texas-instruments/BQ25185DLHR/21769368"),
     ("U4", 1, "TPS62840DLCR", "Texas Instruments", "VSON-HR-8", "1.8V Always-On Buck 60nA Iq", "https://www.digikey.com/en/products/detail/texas-instruments/TPS62840DLCR/10445071"),
     ("U5", 1, "AP2112K-3.3TRG1", "Diodes Inc.", "SOT-23-5", "Switched 3.3V 600mA LDO (microSD + VDDUSB)", "https://www.digikey.com/en/products/detail/diodes-incorporated/AP2112K-3-3TRG1/4470746"),
     ("U7", 1, "TXS02612RTWR", "Texas Instruments", "WQFN-24", "4-Bit SDMMC Level Translator (Ioff)", "https://www.digikey.com/en/products/detail/texas-instruments/TXS02612RTWR/1965237"),
     ("D1", 1, "USBLC6-2SC6Y", "STMicroelectronics", "SOT-23-6", "USB 2.0 HS ESD Protection", "https://www.digikey.com/en/products/detail/stmicroelectronics/USBLC6-2SC6Y/2819177"),
-    ("D2", 1, "XZMDKCBDDG45S-9", "SunLED", "4-PLCC Bottom", "Reverse-Mount RGB LED", "https://www.digikey.com/en/products/detail/sunled/XZMDKCBDDG45S-9/4902045"),
-    ("J1", 1, "47219-2001", "Molex", "SMT 1.90mm H", "Hinged Clamshell microSD Socket", "https://www.digikey.com/en/products/detail/molex/0472192001/1997321"),
+    ("D2", 1, "APFA3010SEEZGKQBKC", "Kingbright", "SMD 3.0x1.5x1.0mm R/A", "Right-Angle Side-Emitting RGB LED (Common Anode, 1.0mm H)", "https://www.digikey.com/en/products/result?keywords=APFA3010SEEZGKQBKC"),
+    ("J1", 1, "MEM2075-00-140-01-A", "GCT", "SMT 1.40mm H", "Ultra-Slim 1.40mm Push-Push microSD Socket (DigiKey 2073-MEM2075-00-140-01-ACT-ND)", "https://www.digikey.com/en/products/result?keywords=MEM2075-00-140-01-A"),
     ("Y1", 1, "CX3225SB16000D0FLJCC", "Kyocera AVX", "SMD 3225", "16MHz +/-10ppm 8pF HSE Crystal", "https://www.digikey.com/en/products/detail/kyocera-avx/CX3225SB16000D0FLJCC/6123301"),
     ("L1,L2", 2, "DFE201610E-2R2M=P2", "Murata", "2016 1.0mm H", "2.2uH Shielded Inductor", "https://www.digikey.com/en/products/detail/murata-electronics/DFE201610E-2R2M-P2/7430537"),
     ("R1,R2", 2, "RC0603FR-071KL", "Yageo", "0603", "1k 1% (LED G/B)", "https://www.digikey.com/en/products/detail/yageo/RC0603FR-071KL/726843"),
@@ -959,10 +1029,11 @@ rm -f pocket_recorder_pcbway_gerbers.zip
 echo "Done -> pocket_recorder_hw/pocket_recorder_pcbway_gerbers.zip"
 """
 
-def write_molex_47219_2001_wrl(out_path):
+def write_gct_mem2075_wrl(out_path):
     """
     Generate a dimensionally exact VRML 2.0 3D model (KiCad units: 1 unit = 2.54 mm)
-    for the Molex 47219-2001 hinged clamshell microSD socket (13.60 x 14.50 x 1.90 mm).
+    for the GCT MEM2075-00-140-01-A ultra-slim 1.40 mm push-push microSD socket
+    (15.05 x 14.50 x 1.40 mm), pre-oriented on B.Cu so the card slot opens toward +X.
     """
     S = 1.0 / 2.54
 
@@ -973,58 +1044,99 @@ def write_molex_47219_2001_wrl(out_path):
             f"geometry Box {{ size {sx*S:.5f} {sy*S:.5f} {sz*S:.5f} }} }} ] }}\n"
         )
 
-    def cyl_x(cx, cy, cz, r, length, mat):
-        # Cylinder along X-axis (VRML Cylinder defaults to Y-axis -> rotate Z by 90 deg)
+    def cyl_z(cx, cy, cz, r, length, mat):
         return (
-            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} rotation 0 0 1 1.5707963 children [ "
+            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} rotation 1 0 0 1.5707963 children [ "
             f"Shape {{ appearance Appearance {{ material {mat} }} "
             f"geometry Cylinder {{ radius {r*S:.5f} height {length*S:.5f} }} }} ] }}\n"
         )
 
     mat_plastic = "DEF Plastic Material { diffuseColor 0.14 0.14 0.15 specularColor 0.25 0.25 0.25 shininess 0.35 }"
-    mat_steel   = "DEF Steel Material { diffuseColor 0.72 0.74 0.76 specularColor 0.90 0.92 0.94 shininess 0.75 }"
+    mat_steel   = "DEF Steel Material { diffuseColor 0.74 0.76 0.78 specularColor 0.90 0.92 0.94 shininess 0.78 }"
     mat_steel_d = "DEF SteelDark Material { diffuseColor 0.50 0.52 0.55 specularColor 0.70 0.72 0.75 shininess 0.60 }"
     mat_gold    = "DEF Gold Material { diffuseColor 0.85 0.68 0.22 specularColor 0.95 0.85 0.45 shininess 0.85 }"
 
-    parts = ["#VRML V2.0 utf8\n# Molex 47219-2001 Hinged Clamshell microSD Socket (13.60 x 14.50 x 1.90 mm)\n"]
-    # 1. Molded black LCP plastic base frame (13.60 x 14.50 mm, z = 0.05..0.95 mm)
-    parts.append(box(0.0,  0.0,  0.30, 13.40, 14.40, 0.50, mat_plastic))
-    parts.append(box(-6.05, 0.0, 0.75,  1.30, 14.40, 0.55, "USE Plastic"))
-    parts.append(box( 6.05, 0.0, 0.75,  1.30, 14.40, 0.55, "USE Plastic"))
-    parts.append(box( 0.0,  6.55, 0.75, 13.40,  1.30, 0.55, "USE Plastic"))
-    parts.append(box( 0.0, -6.55, 0.75, 13.40,  1.30, 0.55, "USE Plastic"))
+    parts = ["#VRML V2.0 utf8\n# GCT MEM2075-00-140-01-A Ultra-Slim 1.40 mm Push-Push microSD Socket (15.05 x 14.50 x 1.40 mm)\n"]
+    # 1. Black LCP plastic base housing (x in [-6.90..+7.55], y in [-7.45..+7.45], z=0.05..0.55 mm)
+    parts.append(box(-5.30,  0.00, 0.38,  3.20, 14.80, 0.66, mat_plastic))
+    parts.append(box( 0.40, -6.95, 0.38, 14.40,  1.00, 0.66, "USE Plastic"))
+    parts.append(box( 0.40,  6.55, 0.45, 14.40,  1.80, 0.80, "USE Plastic"))  # push-push cam rail (+Y side)
+    parts.append(box( 1.20, -0.50, 0.14, 12.60, 12.20, 0.18, "USE Plastic"))
 
-    # 2. 8 gold-plated SMD contact tails + spring beams (y_2d=-2.10 -> y_3d=+2.10)
-    for i in range(8):
-        px = -3.205 + i * 1.10
+    # 2. 9 gold-plated SMD contact tails along x=-7.65 (CD, P8..P1)
+    for i in range(9):
+        py = -6.695 + i * 1.10
         m = mat_gold if i == 0 else "USE Gold"
-        parts.append(box(px, 2.10, 0.12, 0.55, 1.35, 0.22, m))
-        parts.append(box(px, 3.60, 0.58, 0.42, 2.60, 0.16, "USE Gold"))
+        parts.append(box(-7.55, py, 0.12, 1.25, 0.36, 0.20, m))
+        parts.append(box(-6.00, py, 0.52, 2.20, 0.30, 0.14, "USE Gold"))
 
-    # 3. 4 stainless-steel / tinned SMD anchor tabs (x=+/-6.875, y_3d=+4.70 & -3.60)
-    parts.append(box(-6.875,  4.70, 0.14, 1.25, 1.80, 0.28, mat_steel))
-    parts.append(box(-6.875, -3.60, 0.14, 1.25, 1.80, 0.28, "USE Steel"))
-    parts.append(box( 6.875,  4.70, 0.14, 1.25, 1.80, 0.28, "USE Steel"))
-    parts.append(box( 6.875, -3.60, 0.14, 1.25, 1.80, 0.28, "USE Steel"))
+    # 3. 4 stainless-steel SMD shield anchor tabs (SH1..SH4)
+    for idx, (sx, sy) in enumerate([(-5.70, -8.075), (3.30, -8.075), (-5.70, 8.075), (3.30, 8.075)]):
+        m = mat_steel if idx == 0 else "USE Steel"
+        parts.append(box(sx, sy, 0.12, 2.20, 1.00, 0.24, m))
 
-    # 4. Brushed stainless-steel hinged flip-top clamshell cover (z up to 1.90 mm)
-    # Left & right side walls + top surround with realistic center card inspection window
-    parts.append(box(-6.55, 0.10, 1.15,  0.45, 13.80, 1.45, "USE Steel"))
-    parts.append(box( 6.55, 0.10, 1.15,  0.45, 13.80, 1.45, "USE Steel"))
-    parts.append(box( 0.0,  6.85, 1.15, 13.55,  0.45, 1.45, "USE Steel"))
-    # Top cover plates (leaving two neat stamped inspection cutouts showing the dark base & contacts)
-    parts.append(box( 0.0,  4.95, 1.78, 13.55,  4.10, 0.24, "USE Steel"))
-    parts.append(box( 0.0, -4.45, 1.78, 13.55,  4.70, 0.24, "USE Steel"))
-    parts.append(box(-5.30, 0.30, 1.78,  2.95,  5.60, 0.24, "USE Steel"))
-    parts.append(box( 5.30, 0.30, 1.78,  2.95,  5.60, 0.24, "USE Steel"))
-    parts.append(box( 0.0,  0.30, 1.78,  4.20,  5.60, 0.24, "USE Steel"))
-    # Recessed embossed grip ribs + hinge barrel at y_3d = -6.80 (clearly shows hinged flip-top!)
-    parts.append(cyl_x(-4.60, -6.80, 1.45, 0.42, 3.60, mat_steel_d))
-    parts.append(cyl_x( 4.60, -6.80, 1.45, 0.42, 3.60, "USE SteelDark"))
-    parts.append(cyl_x( 0.00, -6.80, 1.45, 0.34, 5.40, "USE Steel"))
-    # Latch/slide finger ridges on the front of the clamshell cover (y_3d = +4.8..+6.2)
-    for ry in (4.50, 5.20, 5.90):
-        parts.append(box(0.0, ry, 1.91, 6.20, 0.28, 0.08, "USE SteelDark"))
+    # 4. 2 plastic locating bosses projecting slightly into the Ø0.95 mm NPTH holes
+    parts.append(cyl_z(3.72, -3.875, -0.25, 0.42, 0.60, "USE Plastic"))
+    parts.append(cyl_z(3.72,  2.925, -0.25, 0.42, 0.60, "USE Plastic"))
+
+    # 5. Ultra-slim brushed stainless-steel push-push top cover (z up to 1.40 mm, card slot open at +X = +7.70)
+    parts.append(box( 0.40, -7.42, 0.72, 14.60,  0.22, 1.32, "USE Steel"))  # -Y sidewall
+    parts.append(box( 0.40,  7.42, 0.72, 14.60,  0.22, 1.32, "USE Steel"))  # +Y sidewall
+    parts.append(box(-6.80,  0.00, 0.72,  0.22, 14.85, 1.32, "USE Steel"))  # -X backwall
+    # Top cover plates with realistic stamped windows (z = 1.20..1.40 mm)
+    parts.append(box(-4.80,  0.00, 1.30,  4.20, 15.05, 0.20, "USE Steel"))
+    parts.append(box( 5.05,  0.00, 1.30,  5.30, 15.05, 0.20, "USE Steel"))
+    parts.append(box( 0.40, -5.45, 1.30,  6.40,  4.15, 0.20, "USE Steel"))
+    parts.append(box( 0.40,  4.85, 1.30,  6.40,  5.35, 0.20, "USE Steel"))
+    parts.append(box( 0.40, -0.60, 1.30,  2.20,  6.00, 0.20, "USE Steel"))
+    # Push-push ejector spring mechanism detail & card-slot bevel lip at +X = +7.70
+    parts.append(box( 1.80,  6.05, 1.41,  4.20,  1.20, 0.04, mat_steel_d))
+    parts.append(box( 7.55,  0.00, 1.34,  0.30, 13.60, 0.12, "USE SteelDark"))
+
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.writelines(parts)
+
+
+def write_apfa3010_wrl(out_path):
+    """
+    Generate a dimensionally exact VRML 2.0 3D model (KiCad units: 1 unit = 2.54 mm)
+    for Kingbright APFA3010SEEZGKQBKC right-angle side-emitting RGB LED (3.00 x 1.50 x 1.00 mm).
+    In B.Cu local coordinates (rot=0), the semicircular clear emitting dome faces +Y (y=+0.25..+1.25).
+    """
+    S = 1.0 / 2.54
+
+    def box(cx, cy, cz, sx, sy, sz, mat):
+        return (
+            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} children [ "
+            f"Shape {{ appearance Appearance {{ material {mat} }} "
+            f"geometry Box {{ size {sx*S:.5f} {sy*S:.5f} {sz*S:.5f} }} }} ] }}\n"
+        )
+
+    def cyl_z(cx, cy, cz, r, length, mat):
+        return (
+            f"Transform {{ translation {cx*S:.5f} {cy*S:.5f} {cz*S:.5f} rotation 1 0 0 1.5707963 children [ "
+            f"Shape {{ appearance Appearance {{ material {mat} }} "
+            f"geometry Cylinder {{ radius {r*S:.5f} height {length*S:.5f} }} }} ] }}\n"
+        )
+
+    mat_body  = "DEF Body Material { diffuseColor 0.90 0.89 0.85 specularColor 0.35 0.35 0.35 shininess 0.3 }"
+    mat_tin   = "DEF Tin Material { diffuseColor 0.78 0.79 0.82 specularColor 0.92 0.92 0.95 shininess 0.8 }"
+    mat_lens  = "DEF Lens Material { diffuseColor 0.88 0.93 0.98 specularColor 1.0 1.0 1.0 shininess 0.9 transparency 0.52 }"
+    mat_gold  = "DEF Gold Material { diffuseColor 0.88 0.70 0.22 specularColor 0.95 0.85 0.45 shininess 0.8 }"
+
+    parts = ["#VRML V2.0 utf8\n# Kingbright APFA3010SEEZGKQBKC Right-Angle RGB LED (3.00 x 1.50 x 1.00 mm)\n"]
+    # 1. White BT/epoxy substrate backing bar (3.00 x 0.50 x 1.00 mm)
+    parts.append(box(0.0, 0.0, 0.50, 2.96, 0.48, 0.98, mat_body))
+    # 2. Tinned solder terminal end-caps (Pin 1 @ -1.5, Pin 2 @ +1.5) & rear pads (Pin 3 @ +0.4, Pin 4 @ -0.4)
+    parts.append(box(-1.38,  0.00, 0.45, 0.30, 0.52, 0.90, mat_tin))
+    parts.append(box( 1.38,  0.00, 0.45, 0.30, 0.52, 0.90, "USE Tin"))
+    parts.append(box( 0.40, -0.26, 0.20, 0.36, 0.14, 0.40, "USE Tin"))
+    parts.append(box(-0.40, -0.26, 0.20, 0.36, 0.14, 0.40, "USE Tin"))
+    # 3. Internal gold die-cup & RGB emitter chips visible through lens
+    parts.append(box( 0.00,  0.30, 0.50, 1.40, 0.12, 0.46, mat_gold))
+    # 4. Water-clear semicircular dome lens projecting toward +Y (y=+0.25..+1.25, radius 1.00 mm, height 0.92 mm)
+    parts.append(cyl_z(0.0, 0.25, 0.50, 0.98, 0.92, mat_lens))
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -1034,7 +1146,8 @@ def write_molex_47219_2001_wrl(out_path):
 if __name__ == "__main__":
     import sys, subprocess
     unrouted = "--unrouted" in sys.argv
-    write_molex_47219_2001_wrl(os.path.join(OUT_DIR, "3dmodels", "microSD_HC_Molex_47219-2001.wrl"))
+    write_gct_mem2075_wrl(os.path.join(OUT_DIR, "3dmodels", "microSD_GCT_MEM2075.wrl"))
+    write_apfa3010_wrl(os.path.join(OUT_DIR, "3dmodels", "LED_Kingbright_APFA3010.wrl"))
     cache_path = os.path.join(OUT_DIR, "routing_cache.sexp")
     extra_routing = ""
     if not unrouted and os.path.exists(cache_path):

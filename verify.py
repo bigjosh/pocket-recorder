@@ -280,14 +280,16 @@ def run_mechanical_and_parity_checks():
     if bad_fcu:
         failures.append(f"X3: Non-pogo components placed on outward F.Cu: {bad_fcu}")
 
-    # Verify MK1 & D2 exact hole positions and 7.5 mm pitch (U3 / Option 8C)
-    for ref, (ex, ey) in [("MK1", MIC_XY), ("D2", LED_XY)]:
+    # Verify MK1 & H_LED exact hole positions and 7.5 mm pitch (U3 / Option 8C)
+    for ref, (ex, ey) in [("MK1", MIC_XY), ("H_LED", LED_XY)]:
         if ref not in pcb_fps:
             failures.append(f"Missing required footprint {ref}.")
         else:
             fp = pcb_fps[ref]
             if math.hypot(fp["x"] - ex, fp["y"] - ey) > 0.02:
                 failures.append(f"Option 8C/U3: {ref} at ({fp['x']:.2f}, {fp['y']:.2f}), expected ({ex:.2f}, {ey:.2f}).")
+    if "D2" not in pcb_fps:
+        failures.append("Missing required footprint D2 (RGB LED).")
 
     # --- 3E. Switcher Acoustic Separation >= 30.0 mm from MK1 (R5) ---
     switcher_dists = {}
@@ -420,7 +422,7 @@ def run_mechanical_and_parity_checks():
         with BOM_PATH.open("r", encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 bom_qty += int(row["Qty"])
-        expected_bom_parts = len([r for r in pcb_refs if not r.startswith("TP_") and r not in ("J_BAT", "MH1", "MH2")])
+        expected_bom_parts = len([r for r in pcb_refs if not r.startswith("TP_") and r not in ("J_BAT", "MH1", "MH2", "H_LED")])
         metrics["part_counts"] = {
             "total_pcb_footprints": len(pcb_refs),
             "bom_populated_parts": bom_qty,
