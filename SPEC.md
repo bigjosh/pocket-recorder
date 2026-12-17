@@ -90,3 +90,14 @@ A small, battery-powered audio recorder that records continuously outdoors with 
 ## 11. Platform
 
 Final output as a DipTRACE project is the prefered output format, but KiCAD acceptable if nessisary.
+
+## 12. Firmware & Ordered-Build Notes (Rev 1.4.1)
+
+- **Ordered MCU (`U1`):** `STM32U595RIT6Q` (LQFP64 SMPS `Q`, 2 MB Flash, 2,496 KB SRAM, USB 2.0 HS 480 Mbps, NIST SP800-90B hardware `RNG` + `HASH`). Linker script Flash size = `2048K`.
+- **On-Device Public-Key Encryption (Planned Firmware Feature):** Encrypt audio blocks before writing to microSD using hybrid public-key encryption (**`X25519` ephemeral ECDH** against a stored public key per file/session using the hardware `RNG`, + **`ChaCha20-Poly1305`** authenticated block encryption in software on Cortex-M33, ~0.10 mW / ~1–3% recording power overhead). Private decryption key never resides on the recorder.
+
+## 13. Next Revision (Rev 2) Hardware TODOs
+
+- **Upgrade `MK1` to Infineon `IM72D128VV01` (`IM72D128VV01XTMA1`):** Newer multi-mode PDM MEMS mic (`71.5 dBA` SNR, `128 dB SPL` AOP, **IP57 Sealed Dual Membrane** for built-in outdoor water/dust protection without a Gore vent, `160 µA` LPM / `430 µA` HQM). Requires updating `MK1` footprint from TDK LGA-7 (`3.50 × 2.65 × 0.98 mm`) to Infineon `PG-LLGA-5-3` (`4.00 × 3.00 × 1.20 mm`; still under `1.60 mm` MCU ceiling).
+
+
